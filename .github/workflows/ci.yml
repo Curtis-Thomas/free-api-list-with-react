@@ -50,3 +50,17 @@ jobs:
 
       - name: Build
         run: pnpm build
+
+      - name: Build web app for Pages (PR preview artifact)
+        if: matrix.node == 26
+        run: pnpm --filter @free-api-list/web build
+        env:
+          VITE_BASE_PATH: /free-api-list-with-react/
+
+      - name: Upload web build
+        if: matrix.node == 26
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: web-dist
+          path: packages/web/dist
+          retention-days: 7
