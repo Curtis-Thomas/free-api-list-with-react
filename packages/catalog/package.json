@@ -66,7 +66,8 @@
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
     "test": "vitest run --passWithNoTests",
-    "validate": "tsx scripts/validate.ts"
+    "validate": "tsx scripts/validate.ts",
+    "health": "tsx scripts/check-health.ts"
   },
   "dependencies": {
     "zod": "^4.6.7"

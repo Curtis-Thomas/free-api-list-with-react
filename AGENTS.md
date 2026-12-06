@@ -29,13 +29,14 @@ Run from the repo root.
 | `pnpm lint` | Biome lint + format check. |
 | `pnpm format` | Biome auto-format. |
 | `pnpm test` | Vitest in all packages. |
-| `pnpm test:e2e` | Playwright end-to-end tests (`@playwright/test`). Coming soon; not wired up yet. |
+| `pnpm test:e2e` | Playwright end-to-end tests (`@playwright/test`, Chromium) in `packages/web/e2e/`. Builds the web app with the Pages base path, serves it with `vite preview` on port 4173, and stubs all external network. First run: `pnpm --filter @free-api-list/web exec playwright install chromium`. Vitest ignores `e2e/`. |
+| `pnpm health` | Catalog health check (`packages/catalog/scripts/check-health.ts`): probes every entry's `baseUrl`, `documentationUrl` and CORS over the real network and writes `health-report.json`/`.md` to `packages/catalog/health/` (gitignored; override with `--out <dir>`). Always exits 0 unless the script crashes; the weekly `catalog-health` workflow turns findings into an issue. Not part of CI on PRs. |
 | `pnpm build` | Build every package. |
 | `pnpm --filter @free-api-list/mcp-server start` | Run the MCP server over stdio. |
 | `pnpm --filter @free-api-list/mcp-server smoke` | Build, `pnpm pack` the server and catalog, install the tarballs with npm in a temp dir, and check `tools/list` over stdio. |
 | `pnpm changeset` | Add a changeset for a change to a published package (`mcp-server`, `catalog`). Not needed for catalog-only PRs. |
 
-Expected timings on a warm install: `pnpm validate` ~2s; `pnpm test` ~7s total; `pnpm build` ~5s.
+Expected timings on a warm install: `pnpm validate` ~2s; `pnpm test` ~7s total; `pnpm build` ~5s; `pnpm test:e2e` ~10s (includes a production build); `pnpm health` ~30s.
 
 ## Hosting
 
@@ -139,7 +140,9 @@ GitHub Actions runs (in order):
 6. `pnpm build`
 7. `pnpm --filter @free-api-list/mcp-server smoke` (Node 26 leg only)
 
-A green CI run is required before a maintainer reviews. CI runs on Node 24 and 26. Playwright e2e will be added as `pnpm test:e2e`.
+A separate `e2e` job runs `pnpm test:e2e` (Playwright, Chromium, 2 retries, report and traces uploaded on failure). The scheduled `catalog-health` workflow runs `pnpm health` weekly and opens or updates a single `catalog-health` issue; it never edits catalog files.
+
+A green CI run is required before a maintainer reviews. CI runs on Node 24 and 26, plus the Playwright e2e job.
 
 ## Working with Claude Code
 

@@ -4,7 +4,7 @@ This file is a thin pointer for Claude Code working in this repository. The cano
 
 ## Claude-Code-specific notes
 
-- The toolchain is Node 26 and pnpm 12 (Node 24 also works). `pnpm install` takes ~10–40 seconds on a cold install. `pnpm validate`, `pnpm typecheck`, and `pnpm test` each take <10 seconds. Don't assume any of them are hung if they take a moment.
+- The toolchain is Node 26 and pnpm 12 (Node 24 also works). `pnpm install` takes ~10–40 seconds on a cold install. `pnpm validate`, `pnpm typecheck`, and `pnpm test` each take <10 seconds. `pnpm test:e2e` takes ~10-15 seconds (it does a production build first) and needs Chromium installed once via `pnpm --filter @free-api-list/web exec playwright install chromium`. `pnpm health` makes real network calls and takes ~30 seconds. Don't assume any of them are hung if they take a moment.
 - The web app and the MCP server both depend on `@free-api-list/catalog`. After editing schema/loader code, run `pnpm -r typecheck` to catch cross-package breakage.
 - Don't try to start the dev server (`pnpm dev`) inside a foreground tool call — it doesn't exit. Run it as a background process or just `pnpm build` to verify the app compiles.
 - The MCP server reads from disk on startup. When testing locally, run it from the repo root so it finds `packages/catalog/apis/`.
