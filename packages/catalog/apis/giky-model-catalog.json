@@ -1,0 +1,30 @@
+{
+  "id": "giky-model-catalog",
+  "name": "Giky Model Catalog",
+  "description": "Inspect public model IDs, supported image and video operations, input parameters and published USD rates before building an integration. The catalog is a read-only endpoint with no user account or API key. Generation is a separate paid API.",
+  "category": "machine-learning",
+  "difficulty": "beginner",
+  "baseUrl": "https://gikyapi.com",
+  "documentationUrl": "https://gikyapi.com/docs/#section-3",
+  "auth": {
+    "required": false,
+    "type": "none"
+  },
+  "endpoints": [
+    {
+      "path": "/api/catalog",
+      "method": "GET",
+      "description": "Read model capabilities, operation schemas and published pricing."
+    }
+  ],
+  "tags": [
+    "video",
+    "image",
+    "model-metadata",
+    "pricing"
+  ],
+  "cors": "no",
+  "https": true,
+  "pricing": "free",
+  "addedAt": "2026-12-06"
+}
