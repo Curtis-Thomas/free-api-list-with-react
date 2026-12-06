@@ -111,9 +111,22 @@ packages/
 | `pnpm lint` | Biome lint + format check |
 | `pnpm format` | Biome auto-format |
 | `pnpm test` | Vitest everywhere |
+| `pnpm test:e2e` | Playwright end-to-end tests (see below) |
+| `pnpm health` | Probe every catalogued API's URLs and CORS over the real network (maintainers; writes to `packages/catalog/health/`) |
 | `pnpm build` | Build every package |
 | `pnpm changeset` | Describe a change to a published package (see below) |
 | `pnpm --filter @free-api-list/mcp-server smoke` | Pack the MCP server, install it from the tarball in a temp folder, and list its tools over stdio |
+
+### Running the end-to-end tests
+
+The e2e suite lives in `packages/web/e2e/` and uses [Playwright](https://playwright.dev). It builds the web app with the GitHub Pages base path and tests the production build through `vite preview`. All external network is blocked, and API calls are stubbed with `page.route`.
+
+```bash
+pnpm --filter @free-api-list/web exec playwright install chromium   # once
+pnpm test:e2e
+```
+
+Prefer role and label locators (`getByRole`, `getByLabel`); if an element has no accessible name, add an `aria-label` rather than reaching for a CSS selector. Failed CI runs upload the Playwright report and traces as artifacts.
 
 ### Using Claude Code
 

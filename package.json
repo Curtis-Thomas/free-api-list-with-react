@@ -16,7 +16,9 @@
     "typecheck": "pnpm -r typecheck",
     "lint": "biome check .",
     "format": "biome format --write .",
-    "validate": "pnpm --filter @free-api-list/catalog validate"
+    "validate": "pnpm --filter @free-api-list/catalog validate",
+    "test:e2e": "pnpm --filter @free-api-list/web test:e2e",
+    "health": "pnpm --filter @free-api-list/catalog health"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
