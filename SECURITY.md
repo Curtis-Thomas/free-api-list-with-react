@@ -1,29 +1,45 @@
-Security Policy
-Supported Versions
-This section will be updated as the project grows.
+# Security Policy
 
-Version	Supported
-5.1.x	:white_check_mark:
-5.0.x	:x:
-4.0.x	:white_check_mark:
-< 4.0	:x:
-Reporting a Vulnerability
-We appreciate and encourage responsible disclosure of security vulnerabilities by the community. To report a vulnerability, please follow these guidelines:
+## Reporting a vulnerability
 
-Email: Send an email to security@yourproject.com with the subject line "Security Vulnerability Report".
+Please report vulnerabilities privately using **GitHub private vulnerability reporting**:
 
-Provide Details: In your email, provide a clear and detailed description of the vulnerability you discovered. Include any steps, code samples, or proof-of-concept examples that can help us understand and reproduce the vulnerability.
+<https://github.com/Curtis-Thomas/free-api-list-with-react/security/advisories/new>
 
-Encryption (Optional): If you believe it's necessary, you can encrypt your email using our PGP key. Contact us via security@yourproject.com to request the PGP key.
+Do not open a public issue or pull request for a suspected vulnerability. Include what you found, the affected component, steps to reproduce (or a proof of concept), and the impact you expect.
 
-Response Time: We strive to respond to vulnerability reports promptly. You can expect an initial response acknowledging receipt of your report within [specify time frame, e.g., 48 hours].
+## Response expectations
 
-Investigation and Mitigation: Our security team will conduct a thorough investigation of the reported vulnerability. We may reach out to you for further clarification or details during this process.
+This project is maintained by a single volunteer, so these are best-effort targets, not guarantees:
 
-Disclosure and Fix: Once a vulnerability is confirmed and addressed, we will develop a fix and release a security update. The timing of the release will depend on the severity and complexity of the vulnerability. We will keep you informed about the progress and expected release date.
+- Acknowledgement within about 7 days.
+- An initial assessment within about 14 days.
+- A fix or mitigation for confirmed issues as soon as practical, usually within 90 days. Reporters are credited in the advisory unless they prefer otherwise.
 
-Acknowledgment: We greatly appreciate the efforts of those who report vulnerabilities to us. If you wish to be acknowledged for your contribution, please let us know in your initial email. We can credit you publicly or keep your report anonymous as per your preference.
+## Supported versions
 
-We are committed to ensuring the security of our project and appreciate your assistance in making it better. Thank you for helping us create a safe and secure environment for our users.
+| Component | Supported |
+| --- | --- |
+| Web app and CORS proxy Worker | Latest `main` |
+| `@free-api-list/mcp-server` (npm) | Latest published release |
 
-Note: Please do not disclose any vulnerabilities publicly until we have had a chance to investigate and provide a fix.
+Older releases do not receive fixes. Please upgrade.
+
+## Scope
+
+In scope:
+
+- The web app (`packages/web`).
+- The MCP server (`packages/mcp-server`) and the catalog loader/schema it uses.
+- The CORS proxy Cloudflare Worker (`packages/cors-proxy`).
+- The CI and release pipeline (GitHub Actions workflows, dependency and publishing configuration).
+
+Out of scope:
+
+- Vulnerabilities in third-party APIs listed in the catalog. Report those to the API provider. A listing is not an endorsement of an API's security.
+- Reports that only affect unsupported versions, or that need a compromised user device.
+- Automated scanner output without a demonstrated impact.
+
+## About the CORS proxy
+
+The CORS proxy is a **hostname allowlist**: it only forwards requests to hosts of APIs in the catalog. It is not an open proxy and it is not a security boundary for the APIs behind it. Bypasses of the allowlist (for example through redirects, DNS tricks, or alternate host encodings) are in scope and welcome as reports.
