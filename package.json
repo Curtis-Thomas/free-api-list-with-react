@@ -5,10 +5,10 @@
   "description": "A catalog of free public APIs, an in-browser testing harness, and an MCP server.",
   "license": "MIT",
   "engines": {
-    "node": ">=20.0.0",
-    "pnpm": ">=10.0.0"
+    "node": ">=26.0.0",
+    "pnpm": ">=12.0.0"
   },
-  "packageManager": "pnpm@10.5.2",
+  "packageManager": "pnpm@12.26.0",
   "scripts": {
     "dev": "pnpm --filter @free-api-list/web dev",
     "build": "pnpm -r build",
@@ -19,7 +19,7 @@
     "validate": "pnpm --filter @free-api-list/catalog validate"
   },
   "devDependencies": {
-    "@biomejs/biome": "^1.9.4",
-    "typescript": "^5.6.3"
+    "@biomejs/biome": "2.6.10",
+    "typescript": "^7.0.2"
   }
 }

@@ -1,5 +1,5 @@
 import { Box, Link, Typography, useTheme } from "@mui/material";
-import { Link as RouterLink } from "react-router-dom";
+import { Link as RouterLink } from "react-router";
 
 export function NotFoundPage() {
   const theme = useTheme();

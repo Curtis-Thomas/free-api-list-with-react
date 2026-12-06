@@ -10,7 +10,7 @@ import {
   useTheme,
 } from "@mui/material";
 import { useThemeId } from "../theme/ThemeContext.js";
-import { THEME_IDS, THEME_LABELS, isThemeId } from "../theme/themes.js";
+import { isThemeId, THEME_IDS, THEME_LABELS } from "../theme/themes.js";
 
 export function BarRight() {
   const theme = useTheme();

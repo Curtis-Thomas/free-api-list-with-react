@@ -1,7 +1,7 @@
 import BuildIcon from "@mui/icons-material/Build";
 import DescriptionIcon from "@mui/icons-material/Description";
 import { Box, IconButton, Stack, Toolbar, Tooltip, Typography, useTheme } from "@mui/material";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router";
 
 export function Header() {
   const theme = useTheme();
@@ -9,8 +9,8 @@ export function Header() {
 
   return (
     <Box
-      position="fixed"
       sx={{
+        position: "fixed",
         width: "100%",
         zIndex: 2,
         backgroundColor: theme.palette.background.default,
@@ -34,8 +34,11 @@ export function Header() {
 
           <Stack
             direction="row"
-            alignItems="center"
-            sx={{ marginRight: 5, display: { xs: "none", sm: "flex" } }}
+            sx={{
+              alignItems: "center",
+              marginRight: 5,
+              display: { xs: "none", sm: "flex" },
+            }}
           >
             <Tooltip title="Go to Tools" placement="bottom">
               <IconButton onClick={() => navigate("/tools")} edge="start">

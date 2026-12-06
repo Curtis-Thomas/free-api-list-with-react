@@ -76,8 +76,8 @@ Goal: add a feature to the web app, add an MCP tool, fix a bug, etc.
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org) 20 or later (see `.nvmrc`)
-- [pnpm](https://pnpm.io) 10 or later (`corepack enable` then `corepack prepare pnpm@latest --activate`)
+- [Node.js](https://nodejs.org) 26 LTS or later (see `.nvmrc`)
+- [pnpm](https://pnpm.io/installation) 12 or later (the exact version is pinned in `packageManager`; pnpm 11+ switches to it automatically)
 
 ### Setup
 
@@ -93,7 +93,7 @@ pnpm dev      # opens the web app at http://localhost:5173
 ```
 packages/
 ├── catalog/         # The Zod schema, loader, and JSON entries. Don't import React or MCP from here.
-├── web/             # Vite + React 19 + TS + MUI 7. Imports from catalog.
+├── web/             # Vite + React 19 + TS + MUI 9. Imports from catalog.
 └── mcp-server/      # @modelcontextprotocol/sdk. Imports from catalog.
 ```
 

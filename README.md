@@ -10,7 +10,7 @@ A community-maintained catalog of free public APIs, with an in-browser test harn
 ```
 free-api-list/
 ├── packages/catalog/      # The Zod-validated API catalog. The source of truth.
-├── packages/web/          # The website (Vite + React 19 + MUI 7).
+├── packages/web/          # The website (Vite + React 19 + MUI 9).
 └── packages/mcp-server/   # MCP server (npx @free-api-list/mcp-server).
 ```
 
@@ -56,8 +56,8 @@ Tools exposed: `list_apis`, `search_apis`, `get_api`, `suggest_apis_for_task`. S
 | --- | --- |
 | Package manager | pnpm + workspaces |
 | Language | TypeScript strict |
-| Web bundler | Vite 6 |
-| UI framework | React 19 + MUI 7 |
+| Web bundler | Vite 8 |
+| UI framework | React 19 + MUI 9 |
 | Schema | Zod |
 | MCP SDK | `@modelcontextprotocol/sdk` |
 | Testing | Vitest |
