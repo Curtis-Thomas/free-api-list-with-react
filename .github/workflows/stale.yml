@@ -1,0 +1,46 @@
+name: Stale
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  stale:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: write
+    steps:
+      - uses: actions/stale@v11
+        with:
+          days-before-stale: 60
+          days-before-close: 14
+          stale-issue-label: stale
+          stale-pr-label: stale
+          exempt-issue-labels: "security,status:ready-to-merge,good first issue"
+          exempt-pr-labels: "security,status:ready-to-merge,good first issue"
+          stale-issue-message: >
+            Hi, and thanks for opening this. There has been no activity for 60 days,
+            so I'm marking it as stale to keep the tracker tidy. Nothing is wrong
+            with the idea. If it is still relevant, leave a comment and it will
+            stay open; otherwise it will be closed in 14 days. You can always
+            reopen it later.
+          close-issue-message: >
+            Closing this for now because there has been no activity since the
+            stale notice. Feel free to reopen it or open a fresh issue whenever
+            you have time to pick it up again. Thank you for the contribution.
+          stale-pr-message: >
+            Hi, and thank you for the pull request. It has had no activity for
+            60 days, so I'm marking it as stale. If you are still working on it,
+            leave a comment or push a commit and it will stay open; otherwise it
+            will be closed in 14 days. If you are short on time, you are welcome
+            to reopen it later.
+          close-pr-message: >
+            Closing this pull request because there has been no activity since
+            the stale notice. Your work is appreciated, and you are welcome to
+            reopen it or send a new PR whenever you are ready.

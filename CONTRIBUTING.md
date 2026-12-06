@@ -125,6 +125,26 @@ This repository has an [`AGENTS.md`](./AGENTS.md) and a [`CLAUDE.md`](./CLAUDE.m
 
 ---
 
+## Issues, labels and pull requests
+
+- **Open an issue** with one of the forms: [Suggest an API](https://github.com/Curtis-Thomas/free-api-list-with-react/issues/new/choose), bug report, or feature request. Blank issues are disabled; for questions use [Discussions](https://github.com/Curtis-Thomas/free-api-list-with-react/discussions) (see [`SUPPORT.md`](./SUPPORT.md)).
+- **Labels** are defined in [`.github/labels.yml`](./.github/labels.yml). `type:*` says what a change is, `status:*` says where it is in triage, and `good first issue` / `help wanted` mark places to start. PRs get `type:catalog`, `type:docs`, `dependencies` and `type:chore` automatically from the files they change.
+- **The PR template** is a short checklist. Catalog-only PRs do not need a changeset or any release tooling.
+- Issues and PRs with no activity for 60 days are marked stale and closed 14 days later. Anything labelled `security`, `status:ready-to-merge` or `good first issue` is exempt, and you can reopen at any time.
+
+## How your PR is reviewed
+
+Maintenance here is a solo effort, so the maintainer uses AI assistance, and you should know how.
+
+1. **CI runs first.** Schema validation, typecheck, lint, tests and build must be green.
+2. **An AI-assisted first pass.** An `oss-moderator` agent (Claude Code) reads your PR against [`AGENTS.md`](./AGENTS.md) and [`GOVERNANCE.md`](./GOVERNANCE.md), checks scope, duplicates and maintainer-only files, and **drafts** a review with a suggested verdict.
+3. **A human decides.** The maintainer reads the draft, edits it, and posts it. Nothing is merged, closed, labelled or commented on GitHub without a human approving that specific action.
+4. **You get a reason.** If changes are needed or a PR is closed, the comment says what and why. First-time contributors get extra patience.
+
+If a comment looks wrong, say so; the maintainer, not the agent, has the final word. Using AI tools to write your own PR is fine, but please read and test what you submit.
+
+---
+
 ## Code of Conduct
 
 By participating, you agree to abide by the [Code of Conduct](./CODE_OF_CONDUCT.md). Be kind, especially to first-time contributors.

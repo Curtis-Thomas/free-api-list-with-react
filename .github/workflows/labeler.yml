@@ -1,0 +1,22 @@
+name: Label PRs
+
+# pull_request_target runs with write access, so this workflow must never
+# check out or execute code from the pull request. actions/labeler only reads
+# the list of changed files through the API, and takes its config from the base branch.
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  labeler:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/labeler@v7
+        with:
+          sync-labels: false
