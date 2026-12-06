@@ -4,15 +4,10 @@ export function Footer() {
   const theme = useTheme();
   return (
     <AppBar
-      position="fixed"
+      position="static"
       component="footer"
       elevation={0}
-      sx={{
-        top: "auto",
-        bottom: 0,
-        height: "5vh",
-        backgroundColor: theme.palette.background.default,
-      }}
+      sx={{ backgroundColor: theme.palette.background.default }}
     >
       <Toolbar sx={{ justifyContent: "center" }}>
         <Typography variant="body2" sx={{ color: theme.palette.text.primary }}>
