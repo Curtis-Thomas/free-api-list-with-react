@@ -4,21 +4,24 @@ Canonical conventions for AI coding agents (Claude Code, Cursor, Aider, Codex, e
 
 ## What this repo is
 
-A pnpm-workspace monorepo with three packages:
+A pnpm-workspace monorepo with four packages:
 
 ```
 free-api-list/
 ├── packages/
-│   ├── catalog/          # Data + Zod schema. Zero deps on React or MCP.
+│   ├── catalog/          # Data + Zod schema + loader. Zero deps on React, MCP or Cloudflare.
 │   ├── web/              # Vite + React 19 + TS + MUI 9. Consumes catalog.
-│   └── mcp-server/       # @modelcontextprotocol/sdk. Consumes catalog.
+│   ├── mcp-server/       # @modelcontextprotocol/sdk. Consumes catalog.
+│   └── cors-proxy/       # Cloudflare Worker. Builds its host allowlist from catalog.
 ```
 
-The catalog is upstream of everything. `web` and `mcp-server` import from `@free-api-list/catalog`. The catalog never imports from either consumer. **Do not break that one-way rule.**
+The catalog is upstream of everything. `web`, `mcp-server` and `cors-proxy` import from `@free-api-list/catalog`. The catalog never imports from any consumer. **Do not break that one-way rule.** The reasons are in [`docs/explanation/architecture.md`](./docs/explanation/architecture.md).
+
+Long-form docs live in [`docs/`](./docs/README.md), split by Diátaxis quadrant (tutorials, how-to, reference, explanation). This file stays the short, tool-agnostic source of conventions.
 
 ## Commands
 
-Run from the repo root.
+Run from the repo root. Every root and package script, with flags, is in [`docs/reference/scripts.md`](./docs/reference/scripts.md).
 
 | Command | What it does |
 | --- | --- |
@@ -30,13 +33,13 @@ Run from the repo root.
 | `pnpm format` | Biome auto-format. |
 | `pnpm test` | Vitest in all packages. |
 | `pnpm test:e2e` | Playwright end-to-end tests (`@playwright/test`, Chromium) in `packages/web/e2e/`. Builds the web app with the Pages base path, serves it with `vite preview` on port 4173, and stubs all external network. First run: `pnpm --filter @free-api-list/web exec playwright install chromium`. Vitest ignores `e2e/`. |
-| `pnpm health` | Catalog health check (`packages/catalog/scripts/check-health.ts`): probes every entry's `baseUrl`, `documentationUrl` and CORS over the real network and writes `health-report.json`/`.md` to `packages/catalog/health/` (gitignored; override with `--out <dir>`). Always exits 0 unless the script crashes; the weekly `catalog-health` workflow turns findings into an issue. Not part of CI on PRs. |
+| `pnpm health` | Catalog health check: probes every entry's `baseUrl`, `documentationUrl` and CORS over the real network and writes reports to `packages/catalog/health/` (gitignored). Exits 0 unless the script crashes. Not part of CI on PRs; see [`docs/how-to/run-the-health-check.md`](./docs/how-to/run-the-health-check.md). |
 | `pnpm build` | Build every package. |
 | `pnpm --filter @free-api-list/mcp-server start` | Run the MCP server over stdio. |
 | `pnpm --filter @free-api-list/mcp-server smoke` | Build, `pnpm pack` the server and catalog, install the tarballs with npm in a temp dir, and check `tools/list` over stdio. |
 | `pnpm changeset` | Add a changeset for a change to a published package (`mcp-server`, `catalog`). Not needed for catalog-only PRs. |
 
-Expected timings on a warm install: `pnpm validate` ~2s; `pnpm test` ~7s total; `pnpm build` ~5s; `pnpm test:e2e` ~10s (includes a production build); `pnpm health` ~30s.
+Expected timings on a warm install: `pnpm validate` ~2s; `pnpm test` ~7s total; `pnpm build` ~5s; `pnpm test:e2e` ~10–15s (includes a production build); `pnpm health` ~30–50s.
 
 ## Hosting
 
@@ -48,8 +51,10 @@ Expected timings on a warm install: `pnpm validate` ~2s; `pnpm test` ~7s total; 
 This is the most common contribution. Beginners can do it; no TypeScript or build-system knowledge required.
 
 1. Create one file at `packages/catalog/apis/<id>.json`. The filename (without `.json`) must equal the `id` field inside.
-2. Fill in every field. The schema is strict — CI will reject anything malformed.
-3. Open a PR. CI runs `pnpm validate` and reports any field-level error inline.
+2. Fill in every field of the template below. `tags`, `cors`, `https` and `pricing` have schema defaults, but every existing entry sets them explicitly; keep doing that.
+3. Run `pnpm validate`, then open a PR. CI runs the same check first.
+
+The step-by-step guide is [`docs/how-to/add-an-api.md`](./docs/how-to/add-an-api.md); every field, type and constraint is in [`docs/reference/catalog-schema.md`](./docs/reference/catalog-schema.md).
 
 Template:
 
@@ -74,20 +79,21 @@ Template:
 }
 ```
 
-Field rules:
+Field rules in brief:
 
 - `id`: lowercase letters, digits, hyphens only. Must match the filename.
-- `description`: 20–500 chars. Lead with what it does; one or two sentences.
-- `category`: must be a known id in `packages/catalog/categories.json`. To add a new category, see below.
-- `difficulty`: `beginner`, `intermediate`, or `advanced`.
-- `baseUrl` and `documentationUrl`: valid URLs.
-- `auth`: `{ "required": false, "type": "none" }` for unauthenticated APIs. For paid/keyed APIs use `{ "required": true, "type": "api_key", "notes": "…" }`.
-- `endpoints`: at least one. `method` is `GET | POST | PUT | PATCH | DELETE`.
-- `cors`: `yes` if the API allows browser calls, `no` if known-blocked, `unknown` if you haven't checked. If `no`, the web app will route through the CORS Worker proxy.
-- `pricing`: `free`, `freemium`, or `trial`.
+- `description`: 20–500 chars. Lead with what it does; one or two sentences, in your own words.
+- `category`: must be an id in `packages/catalog/categories.json`.
+- `auth`: `{ "required": false, "type": "none" }` for unauthenticated APIs. For keyed APIs use `{ "required": true, "type": "api_key", "notes": "…" }`.
+- `cors`: `yes` if the API allows browser calls, `no` if known-blocked, `unknown` if you haven't checked. If `no`, the web app's request tester turns the CORS proxy on by default.
 - `addedAt`: `YYYY-MM-DD`.
 
-When CI fails, the error message names the file and the specific field, e.g. `apis/my-api.json: field 'documentationUrl' must be a valid URL`.
+When validation fails, the message names the file and the field, for example:
+
+```text
+✗ catalog validation failed in apis/my-api.json:
+  - field `documentationUrl` invalid url
+```
 
 ## Adding a category
 
@@ -95,13 +101,13 @@ Edit `packages/catalog/categories.json`. Append an entry; keep the kebab-case `i
 
 ## Adding or modifying an MCP tool
 
-Tools live in `packages/mcp-server/src/tools/`. One file per tool. Each tool exports:
+Tools live in `packages/mcp-server/src/tools/`. One file per tool (`kebab-name.ts`). Each tool exports:
 
-- A Zod input schema object (`<name>InputSchema`).
+- A raw Zod shape for its input — a plain object of Zod fields, not `z.object(...)` — named `<camelName>InputSchema` (for example `listApisInputSchema`).
 - A pure function that takes `(apis: ApiEntry[], input)` and returns a serializable result.
-- Optionally, a custom error class for known failure modes.
+- Optionally, a custom error class for known failure modes (see `ApiNotFoundError`).
 
-After writing the tool, register it in `packages/mcp-server/src/server.ts`. Add a vitest spec colocated with the tool (`<name>.test.ts`) that exercises filters and edge cases against `FIXTURE_APIS`.
+After writing the tool, register it with `server.registerTool` in `packages/mcp-server/src/server.ts` (tool names are `snake_case`), add its name to `EXPECTED_TOOLS` in `packages/mcp-server/scripts/smoke-pack.mjs`, and add a vitest spec colocated with the tool (`<kebab-name>.test.ts`) that exercises filters and edge cases against `FIXTURE_APIS`. Add a changeset. Full walk-through: [`docs/how-to/add-an-mcp-tool.md`](./docs/how-to/add-an-mcp-tool.md); current tools: [`docs/reference/mcp-tools.md`](./docs/reference/mcp-tools.md).
 
 The server never talks to the cataloged APIs — it only reads from the local catalog. HTTP calls are the consuming agent's responsibility.
 
@@ -130,19 +136,20 @@ These changes are maintainer-only — open an issue first:
 
 ## How CI evaluates a PR
 
-GitHub Actions runs (in order):
+The `ci` job in `.github/workflows/ci.yml` runs, in order, on Node 24 and 26:
 
-1. `pnpm install` (cached pnpm store)
-2. `pnpm typecheck`
-3. `pnpm lint`
-4. `pnpm validate` ← the schema check; fails fast on bad API entries
+1. `pnpm install --frozen-lockfile` (cached pnpm store)
+2. `pnpm validate` ← the schema check; first, so bad API entries fail fast
+3. `pnpm typecheck`
+4. `pnpm lint`
 5. `pnpm test`
 6. `pnpm build`
-7. `pnpm --filter @free-api-list/mcp-server smoke` (Node 26 leg only)
+7. `pnpm --filter @free-api-list/mcp-server smoke --no-build` (Node 26 leg only)
+8. A Pages-base-path web build uploaded as the `web-dist` artifact (Node 26 leg only)
 
 A separate `e2e` job runs `pnpm test:e2e` (Playwright, Chromium, 2 retries, report and traces uploaded on failure). The scheduled `catalog-health` workflow runs `pnpm health` weekly and opens or updates a single `catalog-health` issue; it never edits catalog files.
 
-A green CI run is required before a maintainer reviews. CI runs on Node 24 and 26, plus the Playwright e2e job.
+PRs also run Dependency Review (fails on new high-severity vulnerabilities) and CodeQL. A green CI run is required before a maintainer reviews.
 
 ## Working with Claude Code
 
@@ -150,34 +157,14 @@ A short, repeatable prompt that works well for the most common task:
 
 > Add the [X API] to the catalog. Use the docs at [URL]. Open `AGENTS.md` for the JSON template and field rules.
 
-For more ambitious work (adding a tool, refactoring the web app), Claude Code should read this document plus the relevant package's source before making changes. See `CLAUDE.md` for Claude-Code-specific notes.
+For more ambitious work (adding a tool, refactoring the web app), read this document plus the relevant package's source before making changes. See `CLAUDE.md` for Claude-Code-specific notes, including the maintainer agents and skills in `.claude/`.
 
-## Architecture cheat-sheet
+## Docs
 
-```
-                          ┌─────────────────────┐
-                          │  packages/catalog   │
-                          │  schema.ts          │
-                          │  load.ts            │
-                          │  apis/*.json        │
-                          │  categories.json    │
-                          └──────────┬──────────┘
-                                     │ ApiEntry, Category, schema
-              ┌──────────────────────┴──────────────────────┐
-              ▼                                             ▼
-   ┌─────────────────────┐                       ┌─────────────────────┐
-   │   packages/web      │                       │  packages/mcp-server│
-   │   Vite + React 19   │                       │  MCP SDK (TS)       │
-   │   MUI 9 + TS strict │                       │  stdio + Worker     │
-   │   Reads JSON via    │                       │  list_apis          │
-   │   import.meta.glob  │                       │  search_apis        │
-   │   Pages: Home,      │                       │  get_api            │
-   │   Category, Detail, │                       │  suggest_apis       │
-   │   Tools, Docs       │                       │                     │
-   └─────────────────────┘                       └─────────────────────┘
-              │                                             │
-              ▼                                             ▼
-        GitHub Pages                                 npx / Worker
-```
+When a change makes a doc wrong, fix the doc in the same PR. Each fact lives in one place: conventions here, long-form docs in `docs/` (one Diátaxis quadrant per page), deploy and bootstrap steps in `DEPLOY.md`. Use relative links between docs; `packages/mcp-server/README.md` is the npm page, so it uses absolute links. Avoid "simply", "just" and "easy".
+
+## Architecture in one paragraph
+
+`catalog` (JSON + Zod schema + loader) → consumed by `web` (static site on GitHub Pages, imports the JSON at build time via `import.meta.glob`), `mcp-server` (stdio MCP server on npm, loads the catalog at startup; tools `list_apis`, `search_apis`, `get_api`, `suggest_apis_for_task`) and `cors-proxy` (Cloudflare Worker, host allowlist generated from the catalog). Diagram and rationale: [`docs/explanation/architecture.md`](./docs/explanation/architecture.md).
 
 If you're about to add something that pulls catalog data from outside the `catalog` package, stop and put it in the catalog instead. The whole design depends on one source of truth.
