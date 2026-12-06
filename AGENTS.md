@@ -29,10 +29,16 @@ Run from the repo root.
 | `pnpm lint` | Biome lint + format check. |
 | `pnpm format` | Biome auto-format. |
 | `pnpm test` | Vitest in all packages. |
+| `pnpm test:e2e` | Playwright end-to-end tests (`@playwright/test`). Coming soon; not wired up yet. |
 | `pnpm build` | Build every package. |
 | `pnpm --filter @free-api-list/mcp-server start` | Run the MCP server over stdio. |
 
 Expected timings on a warm install: `pnpm validate` ~2s; `pnpm test` ~7s total; `pnpm build` ~5s.
+
+## Hosting
+
+- The web app is deployed to GitHub Pages by GitHub Actions.
+- The CORS proxy runs as a Cloudflare Worker. The web app reads its URL from `VITE_CORS_PROXY_URL` at build time.
 
 ## Adding an API (the JSON-file workflow)
 
@@ -129,7 +135,7 @@ GitHub Actions runs (in order):
 5. `pnpm test`
 6. `pnpm build`
 
-A green CI run is required before a maintainer reviews. Cloudflare Pages publishes a preview for each PR.
+A green CI run is required before a maintainer reviews. CI runs on Node 24 and 26. Playwright e2e will be added as `pnpm test:e2e`.
 
 ## Working with Claude Code
 
@@ -146,7 +152,7 @@ For more ambitious work (adding a tool, refactoring the web app), Claude Code sh
                           │  packages/catalog   │
                           │  schema.ts          │
                           │  load.ts            │
-                          │  apis/*.json (35)   │
+                          │  apis/*.json        │
                           │  categories.json    │
                           └──────────┬──────────┘
                                      │ ApiEntry, Category, schema
@@ -164,7 +170,7 @@ For more ambitious work (adding a tool, refactoring the web app), Claude Code sh
    └─────────────────────┘                       └─────────────────────┘
               │                                             │
               ▼                                             ▼
-       Cloudflare Pages                              npx / Worker
+        GitHub Pages                                 npx / Worker
 ```
 
 If you're about to add something that pulls catalog data from outside the `catalog` package, stop and put it in the catalog instead. The whole design depends on one source of truth.

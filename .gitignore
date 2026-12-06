@@ -33,6 +33,7 @@ pnpm-debug.log*
 
 # local
 .claude/settings.local.json
+.claude/today/
 prompt.md
 
 # generated

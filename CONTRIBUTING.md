@@ -76,8 +76,8 @@ Goal: add a feature to the web app, add an MCP tool, fix a bug, etc.
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org) 26 LTS or later (see `.nvmrc`)
-- [pnpm](https://pnpm.io/installation) 12 or later (the exact version is pinned in `packageManager`; pnpm 11+ switches to it automatically)
+- [Node.js](https://nodejs.org) 24 LTS or later (`.nvmrc` pins 26, which CI also tests)
+- [pnpm](https://pnpm.io/installation) 11 or later (the exact version, 12.26.0, is pinned in `packageManager`; pnpm 11+ switches to it automatically)
 
 ### Setup
 
@@ -120,7 +120,7 @@ This repository has an [`AGENTS.md`](./AGENTS.md) and a [`CLAUDE.md`](./CLAUDE.m
 1. Branch from `main`.
 2. Make your change.
 3. Run `pnpm typecheck && pnpm lint && pnpm validate && pnpm test && pnpm build` locally. All must pass.
-4. Open a PR. CI will re-run everything and Cloudflare Pages will publish a preview.
+4. Open a PR. CI will re-run everything.
 5. A maintainer reviews.
 
 ---
