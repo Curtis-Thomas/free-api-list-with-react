@@ -1,6 +1,6 @@
 {
   "name": "@free-api-list/catalog",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "A Zod-validated catalog of free public APIs: the JSON entries, the schema and a loader.",
   "keywords": [
     "free-api",
