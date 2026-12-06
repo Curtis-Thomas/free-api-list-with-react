@@ -48,3 +48,6 @@ playwright/.cache/
 # catalog health output
 packages/catalog/health/
 catalog-health-out/
+
+# Claude Code agent worktrees
+.claude/worktrees/
