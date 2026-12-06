@@ -229,7 +229,7 @@ export function buildReport(results: EntryResult[], generatedAt: Date = new Date
 }
 
 function escapeCell(text: string): string {
-  return text.replace(/\|/g, "\\|").replace(/\r?\n/g, " ");
+  return text.replace(/\\/g, "\\\\").replace(/\|/g, "\\|").replace(/\r?\n/g, " ");
 }
 
 /** Human summary: a table of regressions only. */
