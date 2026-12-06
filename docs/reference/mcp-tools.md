@@ -80,7 +80,7 @@ Output: an array of **up to 5** objects, highest score first, or `[]` if nothing
 | `api` | `ApiSummary` | The suggested API. |
 | `rationale` | string | Up to three reasons joined with `; `, such as `name mentions "weather"`, `tagged "dogs"`, `category is "animals"`, `description mentions "art"`. If no keyword explains the match: `Listed under <category>; may apply to this task.` |
 
-The tool description the server sends to clients says "3–5" APIs; the code returns 0 to 5.
+The server tells clients it suggests "up to 5" APIs; it can return fewer, including none.
 
 ## Connecting a client
 
