@@ -64,6 +64,8 @@ Field guide:
 
 When you push the file, GitHub Actions will validate the JSON against the schema and report any problem inline. If it's green, a maintainer will review and merge. If it's red, the error message names the file and the specific field — fix that one thing and push again.
 
+You don't need a changeset or any release step. The maintainer bundles catalog additions into the next npm release of the MCP server.
+
 ### Need a new category?
 
 Edit [`packages/catalog/categories.json`](./packages/catalog/categories.json) and add a `{ "id": "kebab-case", "label": "Display Name" }` entry. Mention it in your PR description.
@@ -110,6 +112,8 @@ packages/
 | `pnpm format` | Biome auto-format |
 | `pnpm test` | Vitest everywhere |
 | `pnpm build` | Build every package |
+| `pnpm changeset` | Describe a change to a published package (see below) |
+| `pnpm --filter @free-api-list/mcp-server smoke` | Pack the MCP server, install it from the tarball in a temp folder, and list its tools over stdio |
 
 ### Using Claude Code
 
@@ -120,8 +124,18 @@ This repository has an [`AGENTS.md`](./AGENTS.md) and a [`CLAUDE.md`](./CLAUDE.m
 1. Branch from `main`.
 2. Make your change.
 3. Run `pnpm typecheck && pnpm lint && pnpm validate && pnpm test && pnpm build` locally. All must pass.
-4. Open a PR. CI will re-run everything.
-5. A maintainer reviews.
+4. If you changed a published package, add a changeset (below).
+5. Open a PR. CI will re-run everything.
+6. A maintainer reviews.
+
+### When to add a changeset
+
+Two packages are published to npm: `@free-api-list/mcp-server` and `@free-api-list/catalog`. Releases are cut with [Changesets](https://changesets.dev), and each changeset becomes a line in the package's `CHANGELOG.md`.
+
+- **Add one** if your PR changes code in `packages/mcp-server/src` or `packages/catalog/src`. Run `pnpm changeset`, pick the package(s) and the bump (`patch` for fixes, `minor` for new tools or features, `major` for breaking changes; while we're on `0.x`, use `minor` for breaking changes too), write one line from the user's point of view, and commit the generated file in `.changeset/`.
+- **Skip it** for catalog-only PRs (`packages/catalog/apis/*.json`), the web app, the CORS proxy, docs, and CI.
+
+Not sure? Leave it out, and the maintainer will add one before merging. See [`.changeset/README.md`](./.changeset/README.md) for details.
 
 ---
 

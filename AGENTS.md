@@ -32,6 +32,8 @@ Run from the repo root.
 | `pnpm test:e2e` | Playwright end-to-end tests (`@playwright/test`). Coming soon; not wired up yet. |
 | `pnpm build` | Build every package. |
 | `pnpm --filter @free-api-list/mcp-server start` | Run the MCP server over stdio. |
+| `pnpm --filter @free-api-list/mcp-server smoke` | Build, `pnpm pack` the server and catalog, install the tarballs with npm in a temp dir, and check `tools/list` over stdio. |
+| `pnpm changeset` | Add a changeset for a change to a published package (`mcp-server`, `catalog`). Not needed for catalog-only PRs. |
 
 Expected timings on a warm install: `pnpm validate` ~2s; `pnpm test` ~7s total; `pnpm build` ~5s.
 
@@ -121,7 +123,8 @@ These changes are maintainer-only — open an issue first:
 - The TS strict settings in `tsconfig.base.json`.
 - The lockfile (`pnpm-lock.yaml`).
 - `package.json` of any package (except adding a single dep with rationale in the PR).
-- `.github/workflows/*` (CI).
+- `.github/workflows/*` (CI and release).
+- `.changeset/config.json` and the `publishConfig` / `exports` / `files` fields that control what gets published.
 - Generated build outputs (`dist/`, `build/`).
 
 ## How CI evaluates a PR
@@ -134,6 +137,7 @@ GitHub Actions runs (in order):
 4. `pnpm validate` ← the schema check; fails fast on bad API entries
 5. `pnpm test`
 6. `pnpm build`
+7. `pnpm --filter @free-api-list/mcp-server smoke` (Node 26 leg only)
 
 A green CI run is required before a maintainer reviews. CI runs on Node 24 and 26. Playwright e2e will be added as `pnpm test:e2e`.
 

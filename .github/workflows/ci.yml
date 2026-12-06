@@ -51,6 +51,10 @@ jobs:
       - name: Build
         run: pnpm build
 
+      - name: Smoke-test the packed MCP server (pnpm pack + npm install + stdio)
+        if: matrix.node == 26
+        run: pnpm --filter @free-api-list/mcp-server smoke --no-build
+
       - name: Build web app for Pages (PR preview artifact)
         if: matrix.node == 26
         run: pnpm --filter @free-api-list/web build
