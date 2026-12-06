@@ -181,6 +181,14 @@ describe("deriveFindings / report", () => {
       /All catalog entries are healthy/,
     );
   });
+  it("escapes backslashes before pipes in table cells", () => {
+    const tricky = {
+      ...results[1],
+      findings: [{ apiId: "bad", type: "base-url-down" as const, message: "a\\| b" }],
+    };
+    const md = renderMarkdown(buildReport([tricky as (typeof results)[number]]));
+    expect(md).toContain("a\\\\\\| b");
+  });
   it("embeddable summary cannot terminate an HTML comment", () => {
     const evil = {
       ...results[1],
