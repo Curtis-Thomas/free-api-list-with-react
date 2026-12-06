@@ -7,6 +7,8 @@
 
 A community-maintained catalog of free public APIs, with an in-browser test harness and an MCP server that exposes the catalog to Claude (or any MCP-aware coding agent).
 
+**Live site:** https://curtis-thomas.github.io/free-api-list-with-react/ (goes live once GitHub Pages is enabled for the repo).
+
 ## What's in the box
 
 ```
@@ -64,7 +66,7 @@ Tools exposed: `list_apis`, `search_apis`, `get_api`, `suggest_apis_for_task`. S
 | MCP SDK | `@modelcontextprotocol/sdk` |
 | Testing | Vitest |
 | Lint/format | Biome |
-| Hosting | Cloudflare Pages (web) + Workers (CORS proxy + MCP HTTP) |
+| Hosting | GitHub Pages (web) + Cloudflare Workers (CORS proxy) |
 
 ## Contributors
 

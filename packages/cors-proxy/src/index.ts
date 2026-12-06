@@ -1,11 +1,13 @@
 /// <reference types="@cloudflare/workers-types" />
 import ALLOWED_HOSTS from "./allowlist.generated.json";
+import { isAllowedOrigin } from "./origins.js";
 
 const ALLOWED = new Set<string>(ALLOWED_HOSTS);
 
 function corsHeaders(origin: string | null): HeadersInit {
   return {
-    "Access-Control-Allow-Origin": origin ?? "*",
+    "Access-Control-Allow-Origin": origin ?? "null",
+    Vary: "Origin",
     "Access-Control-Allow-Methods": "GET, POST, PUT, PATCH, DELETE, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type, Authorization",
     "Access-Control-Max-Age": "86400",
@@ -16,6 +18,10 @@ export default {
   async fetch(request: Request): Promise<Response> {
     const requestUrl = new URL(request.url);
     const origin = request.headers.get("origin");
+
+    if (!isAllowedOrigin(origin)) {
+      return new Response("Origin not allowed", { status: 403 });
+    }
 
     if (request.method === "OPTIONS") {
       return new Response(null, { status: 204, headers: corsHeaders(origin) });

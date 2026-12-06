@@ -2,70 +2,67 @@
 
 How a maintainer publishes the project. Most contributors won't need this.
 
-## Cloudflare Pages — web app
+| Piece | Where it runs | Deployed by |
+| --- | --- | --- |
+| Web app (`packages/web`) | GitHub Pages | `.github/workflows/deploy-pages.yml` on push to `main` |
+| CORS proxy (`packages/cors-proxy`) | Cloudflare Worker | Manually with `wrangler deploy` |
+| MCP server (`packages/mcp-server`) | npm | See [npm (MCP server)](#npm-mcp-server) |
 
-The web app deploys to Cloudflare Pages. The maintainer creates one Pages project; every PR gets a preview URL automatically.
+## GitHub Pages: web app
+
+The site is served at <https://curtis-thomas.github.io/free-api-list-with-react/>.
 
 ### One-time setup
 
-1. Go to <https://dash.cloudflare.com/?to=/:account/pages> and click **Create a project → Connect to Git**.
-2. Pick this repository. Cloudflare reads the build settings from `wrangler.toml` (web package) and the following:
-   - **Framework preset:** `None`
-   - **Build command:** `pnpm install --frozen-lockfile && pnpm --filter @free-api-list/web build`
-   - **Build output directory:** `packages/web/dist`
-   - **Root directory:** repo root
-   - **Environment variables:**
-     - `NODE_VERSION` = `20`
-     - `PNPM_VERSION` = `10`
-     - `VITE_CORS_PROXY_URL` = `https://free-api-list-cors-proxy.<account>.workers.dev` (set after the Worker deploy below)
-3. In **Settings → Builds & deployments → Preview deployments**, enable previews for all branches and external PRs.
+1. In the repo, go to **Settings → Pages** and set **Source** to **GitHub Actions**.
+2. (After the Worker below is deployed) go to **Settings → Secrets and variables → Actions → Variables** and add a repository **variable** named `VITE_CORS_PROXY_URL` with the Worker URL, for example `https://free-api-list-cors-proxy.<account>.workers.dev`. It is a variable, not a secret, because the URL ships in the public bundle.
+3. Optionally set the repository homepage URL (the "About" box) to the live site.
 
-The Worker for the CORS proxy must already be deployed before the web app reads its URL, but the web app builds fine without the env var (the proxy toggle in the CRUD tester just becomes a no-op).
+The site builds fine without `VITE_CORS_PROXY_URL`; the proxy toggle in the CRUD tester just does nothing.
+
+### How it works
+
+- The workflow builds with `VITE_BASE_PATH=/free-api-list-with-react/`, uploads `packages/web/dist`, and deploys it with `actions/deploy-pages`. Only the deploy job has `pages: write` and `id-token: write`.
+- Pages has no SPA fallback, so the Vite build copies `index.html` to `404.html`. Deep links like `/free-api-list-with-react/animals/dog-api` load the app and React Router takes over (its `basename` comes from Vite's `BASE_URL`).
+- You can run the workflow by hand from the **Actions** tab (`workflow_dispatch`).
+- GitHub Pages has no per-PR previews. Instead CI uploads the PR build as a `web-dist` workflow artifact (kept 7 days) that you can download and serve locally with any static server.
 
 ### Custom domain (optional)
 
-`freeapilist.com` is mentioned in the project history but is no longer attached. To reattach it, in the Pages project go to **Custom domains → Set up a custom domain**, follow Cloudflare's CNAME instructions, and update any references in `README.md`.
+`freeapilist.com` is mentioned in the project history but is not attached. To use a custom domain:
 
-## Cloudflare Workers — CORS proxy
+1. Add it under **Settings → Pages → Custom domain**, and create a `CNAME` DNS record pointing to `curtis-thomas.github.io`.
+2. Add a `packages/web/public/CNAME` file containing the domain, so every deploy keeps it.
+3. Build with `VITE_BASE_PATH=/` (change it in `deploy-pages.yml`), since the site now lives at the domain root.
 
-Lives at `packages/cors-proxy/`. Allowlists hosts from the catalog and forwards browser requests to APIs that don't permit CORS.
+## Cloudflare Worker: CORS proxy
+
+Lives at `packages/cors-proxy/`. It forwards browser requests to catalog APIs that don't send CORS headers, and enforces two allowlists:
+
+- **Target hosts**: only hosts from the catalog (generated into `src/allowlist.generated.json`).
+- **Origins** (`src/origins.ts`): only `https://curtis-thomas.github.io`, `http://localhost:5173` (vite dev) and `http://localhost:4173` (vite preview). Requests from any other origin, or with no `Origin` header, get a 403. To allow another site (for example a custom domain), add it to `ALLOWED_ORIGINS` and redeploy.
 
 ### Deploy
 
 ```bash
-pnpm --filter @free-api-list/cors-proxy install
+pnpm install
 cd packages/cors-proxy
 pnpm wrangler login        # one-time, opens a browser
-pnpm wrangler deploy
+pnpm deploy                # regenerates the host allowlist, then wrangler deploy
 ```
 
-That publishes to `free-api-list-cors-proxy.<account>.workers.dev`. Take that URL and set `VITE_CORS_PROXY_URL` in the Pages project settings (above).
+That publishes to `free-api-list-cors-proxy.<account>.workers.dev`. Set that URL as the `VITE_CORS_PROXY_URL` repository variable (above), then re-run the Pages workflow. Redeploy the Worker whenever the origin list or the catalog's host list changes.
 
-## Cloudflare Workers — MCP HTTP endpoint
+## Cloudflare Worker: MCP HTTP endpoint
 
-Skeleton lives at `packages/mcp-server/src/worker.ts`. It is **not** yet wired up to the MCP SDK's HTTP transport — that's a follow-up. The stdio entry (`packages/mcp-server/src/index.ts`) is what users install today via `npx @free-api-list/mcp-server`.
+Skeleton lives at `packages/mcp-server/src/worker.ts`. It is **not** yet wired up to the MCP SDK's HTTP transport; that is a follow-up. The stdio entry (`packages/mcp-server/src/index.ts`) is what users run today via `npx @free-api-list/mcp-server`.
 
-When the HTTP transport is wired up:
+## npm (MCP server)
 
-```bash
-cd packages/mcp-server
-pnpm wrangler deploy
-```
-
-…and add the `wrangler.toml` accordingly.
-
-## Publishing the MCP server to npm
-
-Out of scope for this overhaul. When ready:
-
-```bash
-cd packages/mcp-server
-pnpm version <major|minor|patch>
-pnpm publish --access public
-```
+See Phase 5 / Changesets: coming soon.
 
 ## CI
 
-GitHub Actions in `.github/workflows/ci.yml` runs `pnpm validate`, `typecheck`, `lint`, `test`, `build` on every push and PR. The schema check is first so beginner PRs fail fast with a clear field-level error.
+`.github/workflows/ci.yml` runs `pnpm validate`, `typecheck`, `lint`, `test`, `build` on every push and PR. The schema check is first so beginner PRs fail fast with a clear field-level error. On the Node 26 leg it also uploads the web build as the `web-dist` artifact.
 
-The CI workflow doesn't deploy — Cloudflare Pages does that on push to `main`.
+CI does not deploy. `deploy-pages.yml` does that on push to `main`.
