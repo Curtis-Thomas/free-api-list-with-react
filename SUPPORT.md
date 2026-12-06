@@ -8,7 +8,7 @@
 - **Feature requests:** use the feature request form.
 - **Security problems:** do not open a public issue. Follow [`SECURITY.md`](./SECURITY.md).
 
-Before you ask, check [`README.md`](./README.md), [`CONTRIBUTING.md`](./CONTRIBUTING.md) and [`AGENTS.md`](./AGENTS.md).
+Before you ask, check [`README.md`](./README.md), [`CONTRIBUTING.md`](./CONTRIBUTING.md) and the [docs](./docs/README.md).
 
 ## What is not supported
 

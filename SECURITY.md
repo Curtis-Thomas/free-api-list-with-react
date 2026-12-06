@@ -42,4 +42,4 @@ Out of scope:
 
 ## About the CORS proxy
 
-The CORS proxy is a **hostname allowlist**: it only forwards requests to hosts of APIs in the catalog. It is not an open proxy and it is not a security boundary for the APIs behind it. Bypasses of the allowlist (for example through redirects, DNS tricks, or alternate host encodings) are in scope and welcome as reports.
+The CORS proxy is a **hostname allowlist**: it only forwards requests to hosts of APIs in the catalog, and only accepts requests from the project's own site and local development origins. It is not an open proxy and it is not a security boundary for the APIs behind it. How the allowlists work is explained in [`docs/explanation/security-model.md`](./docs/explanation/security-model.md). Bypasses of the host allowlist (for example through redirects, DNS tricks, or alternate host encodings) are in scope and welcome as reports.

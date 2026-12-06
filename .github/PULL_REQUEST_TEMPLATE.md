@@ -18,7 +18,7 @@
 
 ## Code PRs
 
-- [ ] `pnpm typecheck && pnpm lint && pnpm test && pnpm build` pass
+- [ ] `pnpm typecheck && pnpm lint && pnpm test && pnpm build` pass (and `pnpm test:e2e` if the web app changed)
 - [ ] Tests added or updated for the change
 - [ ] I did not touch maintainer-only files (schema, lockfile, workflows, `tsconfig.base.json`; see [AGENTS.md](../AGENTS.md))
 - [ ] Changeset added if the change affects a published package (not needed for catalog-only PRs)

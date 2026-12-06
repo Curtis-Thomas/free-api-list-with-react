@@ -1,6 +1,8 @@
 # Deploy
 
-How a maintainer publishes the project. Most contributors won't need this.
+How a maintainer publishes the project, including the one-time setup for each piece. Most contributors won't need this.
+
+For the routine tasks, use the how-to guides: [Cut a release](./docs/how-to/cut-a-release.md), [Deploy the CORS proxy Worker](./docs/how-to/deploy-the-cors-worker.md), [Run the catalog health check](./docs/how-to/run-the-health-check.md). The reasoning behind the proxy allowlists and trusted publishing is in [Security model](./docs/explanation/security-model.md).
 
 | Piece | Where it runs | Deployed by |
 | --- | --- | --- |
@@ -18,7 +20,7 @@ The site is served at <https://curtis-thomas.github.io/free-api-list-with-react/
 2. (After the Worker below is deployed) go to **Settings → Secrets and variables → Actions → Variables** and add a repository **variable** named `VITE_CORS_PROXY_URL` with the Worker URL, for example `https://free-api-list-cors-proxy.<account>.workers.dev`. It is a variable, not a secret, because the URL ships in the public bundle.
 3. Optionally set the repository homepage URL (the "About" box) to the live site.
 
-The site builds fine without `VITE_CORS_PROXY_URL`; the proxy toggle in the CRUD tester just does nothing.
+The site builds fine without `VITE_CORS_PROXY_URL`; the proxy toggle in the request tester has no effect (requests go direct).
 
 ### How it works
 
@@ -75,7 +77,7 @@ In the workspace, the catalog's `exports` point at its TypeScript source so the 
 1. PRs that change published code include a changeset (`pnpm changeset`). Catalog-only PRs don't; see [`.changeset/README.md`](./.changeset/README.md).
 2. On every push to `main`, `.github/workflows/release.yml` runs `changesets/action`'s `select-mode` step:
    - **Pending changesets:** it opens or updates a **Version Packages** PR (branch `changeset-release/main`) that bumps versions and writes each package's `CHANGELOG.md`.
-   - **Versions not yet on npm** (that is, a Version Packages PR was just merged): it builds, runs the pack smoke test, packs the tarballs, and publishes them with npm trusted publishing. It then pushes git tags and creates a GitHub release per package from the changelog.
+   - **Versions not yet on npm** (that is, a Version Packages PR has been merged): it builds, runs the pack smoke test, packs the tarballs, and publishes them with npm trusted publishing. It then pushes git tags and creates a GitHub release per package from the changelog.
    - **Neither:** it does nothing.
 3. **Merging the Version Packages PR is the release decision.** Nothing is published before that.
 
@@ -143,6 +145,6 @@ CI runs the smoke test on the Node 26 leg, and the release workflow runs it agai
 
 ## CI
 
-`.github/workflows/ci.yml` runs `pnpm validate`, `typecheck`, `lint`, `test`, `build` on every push and PR. The schema check is first so beginner PRs fail fast with a clear field-level error. On the Node 26 leg it also runs the MCP server pack smoke test and uploads the web build as the `web-dist` artifact.
+`.github/workflows/ci.yml` runs `pnpm validate`, `typecheck`, `lint`, `test`, `build` on Node 24 and 26 for every push to `main` and every PR. The schema check is first so beginner PRs fail fast with a clear field-level error. On the Node 26 leg it also runs the MCP server pack smoke test and uploads the web build as the `web-dist` artifact. A separate `e2e` job runs `pnpm test:e2e` (Playwright, Chromium) and uploads the report and traces on failure.
 
 CI does not deploy or publish. `deploy-pages.yml` deploys the site and `release.yml` publishes to npm, both on push to `main`.

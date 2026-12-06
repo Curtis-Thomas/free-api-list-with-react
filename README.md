@@ -6,41 +6,28 @@
 [![npm](https://img.shields.io/npm/v/@free-api-list/mcp-server?label=npm%20%40free-api-list%2Fmcp-server)](https://www.npmjs.com/package/@free-api-list/mcp-server)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/Curtis-Thomas/free-api-list-with-react/badge)](https://scorecard.dev/viewer/?uri=github.com/Curtis-Thomas/free-api-list-with-react)
 
-A community-maintained catalog of free public APIs, with an in-browser test harness and an MCP server that exposes the catalog to Claude (or any MCP-aware coding agent).
+**A community-maintained catalog of free public APIs: browse it, try any endpoint in your browser, or hand it to your AI coding agent.**
 
-**Live site:** https://curtis-thomas.github.io/free-api-list-with-react/ (goes live once GitHub Pages is enabled for the repo).
+**Live site: <https://curtis-thomas.github.io/free-api-list-with-react/>** (live once GitHub Pages is enabled for the repo)
 
-## What's in the box
+[![The Free API List home page: a searchable grid of API cards with category and difficulty filters](./docs/assets/screenshot-home.png)](https://curtis-thomas.github.io/free-api-list-with-react/)
 
-```
-free-api-list/
-├── packages/catalog/      # The Zod-validated API catalog. The source of truth.
-├── packages/web/          # The website (Vite + React 19 + MUI 9).
-└── packages/mcp-server/   # MCP server (npx @free-api-list/mcp-server).
-```
+- **Browse** APIs by category and difficulty, or search by name, description and tags.
+- **Try** any endpoint from its page with the built-in request tester, through a CORS proxy when the API needs one.
+- **Ask your agent.** The MCP server gives Claude Code, Claude Desktop, Cursor and other MCP clients four tools to search the catalog and suggest APIs for a task.
+- **Trust the data.** Every entry is a JSON file validated by a Zod schema in CI, and a weekly health check flags dead links and CORS drift.
 
-The catalog is upstream of everything. Adding an API means editing one JSON file in `packages/catalog/apis/` — no TypeScript, no build system knowledge required.
+## MCP quickstart
 
-## Contribute
-
-Two clear tracks:
-
-- **Want to add an API to the list?** Read [Track A of `CONTRIBUTING.md`](./CONTRIBUTING.md#track-a--add-an-api-no-coding-required). One JSON file, one PR.
-- **Want to work on the code or the MCP server?** Read [Track B of `CONTRIBUTING.md`](./CONTRIBUTING.md#track-b--work-on-the-codebase) and [`AGENTS.md`](./AGENTS.md).
-
-## Run the web app locally
+Add the server to Claude Code:
 
 ```bash
-pnpm install
-pnpm dev
-# open http://localhost:5173
+claude mcp add free-api-list -- npx -y @free-api-list/mcp-server
 ```
 
-## Use the MCP server with Claude
+Or add it to any MCP client's config:
 
-Add to your MCP client config (Claude Code, Claude Desktop, Cursor, …):
-
-```jsonc
+```json
 {
   "mcpServers": {
     "free-api-list": {
@@ -51,23 +38,55 @@ Add to your MCP client config (Claude Code, Claude Desktop, Cursor, …):
 }
 ```
 
-Then ask things like *"What free weather APIs are in the catalog?"* or *"Suggest 3 APIs I could use for a generative-art project."*
+Then ask things like *"What free weather APIs are in the catalog?"* or *"Suggest 3 APIs I could use for a generative-art project."* The tools are `list_apis`, `search_apis`, `get_api` and `suggest_apis_for_task` ([reference](./docs/reference/mcp-tools.md)). Requires Node.js 24 or later.
 
-Tools exposed: `list_apis`, `search_apis`, `get_api`, `suggest_apis_for_task`. See [`packages/mcp-server/README.md`](./packages/mcp-server/README.md).
+The first npm release is pending. Until it lands, run the server from a clone with `pnpm --filter @free-api-list/mcp-server start`.
+
+## What's in the box
+
+| Package | What it is |
+| --- | --- |
+| [`packages/catalog`](./packages/catalog) | The API entries (one JSON file each), the category list, and the Zod schema. The single source of truth; published as `@free-api-list/catalog`. |
+| [`packages/web`](./packages/web) | The website: Vite, React 19 and MUI, deployed to GitHub Pages. |
+| [`packages/mcp-server`](./packages/mcp-server) | The MCP server, published as `@free-api-list/mcp-server`. |
+| [`packages/cors-proxy`](./packages/cors-proxy) | A Cloudflare Worker that forwards browser requests to catalogued APIs that don't send CORS headers. |
+
+Everything reads from the catalog; nothing writes back to it. [Architecture](./docs/explanation/architecture.md) explains why.
+
+## Run it locally
+
+```bash
+git clone https://github.com/Curtis-Thomas/free-api-list-with-react.git
+cd free-api-list-with-react
+pnpm install
+pnpm dev   # http://localhost:5173
+```
+
+Needs Node.js 24+ and pnpm 11+. All the scripts are in the [scripts reference](./docs/reference/scripts.md).
+
+## Contribute
+
+- **Add an API** (no coding needed): start with the tutorial, [Your first catalog contribution](./docs/tutorials/first-catalog-contribution.md), or go straight to [Track A in `CONTRIBUTING.md`](./CONTRIBUTING.md#track-a--add-an-api-no-coding-required).
+- **Work on the code or the MCP server:** read [Track B in `CONTRIBUTING.md`](./CONTRIBUTING.md#track-b--work-on-the-codebase) and [`AGENTS.md`](./AGENTS.md).
+- **Questions:** [GitHub Discussions](https://github.com/Curtis-Thomas/free-api-list-with-react/discussions). See [`SUPPORT.md`](./SUPPORT.md).
+
+## Docs
+
+Tutorials, how-to guides, reference and explanation live in [`docs/`](./docs/README.md). Maintainers deploying or releasing should also read [`DEPLOY.md`](./DEPLOY.md).
 
 ## Tech stack
 
 | Layer | Choice |
 | --- | --- |
-| Package manager | pnpm + workspaces |
-| Language | TypeScript strict |
-| Web bundler | Vite 8 |
-| UI framework | React 19 + MUI 9 |
+| Package manager | pnpm workspaces |
+| Language | TypeScript (strict) |
+| Web | Vite 8, React 19, MUI 9, React Router |
 | Schema | Zod |
-| MCP SDK | `@modelcontextprotocol/sdk` |
-| Testing | Vitest |
-| Lint/format | Biome |
-| Hosting | GitHub Pages (web) + Cloudflare Workers (CORS proxy) |
+| MCP | `@modelcontextprotocol/sdk` |
+| Tests | Vitest (unit), Playwright (end-to-end) |
+| Lint and format | Biome |
+| Releases | Changesets, npm trusted publishing |
+| Hosting | GitHub Pages (website), Cloudflare Workers (CORS proxy) |
 
 ## Contributors
 
@@ -130,4 +149,4 @@ Thanks to everyone who has contributed ([emoji key](https://allcontributors.org/
 
 ## License
 
-MIT — see [`LICENSE`](./LICENSE).
+MIT. See [`LICENSE`](./LICENSE).

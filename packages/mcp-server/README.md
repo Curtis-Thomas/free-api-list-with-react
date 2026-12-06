@@ -2,7 +2,7 @@
 
 [![npm](https://img.shields.io/npm/v/@free-api-list/mcp-server)](https://www.npmjs.com/package/@free-api-list/mcp-server)
 
-An MCP server that exposes the [free-api-list](https://github.com/curtis-thomas/free-api-list-with-react) catalog as four tools any MCP client (Claude Desktop, Claude Code, Cursor, etc.) can call.
+An MCP server that exposes the [free-api-list](https://github.com/Curtis-Thomas/free-api-list-with-react) catalog as four tools any MCP client (Claude Desktop, Claude Code, Cursor, etc.) can call.
 
 ## Tools
 
@@ -11,9 +11,9 @@ An MCP server that exposes the [free-api-list](https://github.com/curtis-thomas/
 | `list_apis` | `category?`, `difficulty?`, `auth_required?`, `tags?` | Array of API summaries |
 | `search_apis` | `query`, `limit?` | Top matches scored by name/description/tag overlap |
 | `get_api` | `id` | The full validated `ApiEntry` |
-| `suggest_apis_for_task` | `task_description` | 3–5 APIs with a one-line rationale each |
+| `suggest_apis_for_task` | `task_description` | Up to 5 APIs with a one-line rationale each |
 
-The server does **not** make HTTP calls to the cataloged APIs — that is the consuming agent's job.
+The server does **not** make HTTP calls to the cataloged APIs — that is the consuming agent's job. Full input and output details: [MCP tools reference](https://github.com/Curtis-Thomas/free-api-list-with-react/blob/main/docs/reference/mcp-tools.md).
 
 ## Install (stdio)
 
@@ -71,7 +71,7 @@ To check the package as npm users get it, run the pack smoke test. It builds, `p
 pnpm --filter @free-api-list/mcp-server smoke
 ```
 
-Releases are cut with Changesets. See [`DEPLOY.md`](../../DEPLOY.md#npm-mcp-server).
+Releases are cut with Changesets. See [`DEPLOY.md`](https://github.com/Curtis-Thomas/free-api-list-with-react/blob/main/DEPLOY.md#npm-mcp-server).
 
 ## Remote HTTP endpoint
 
