@@ -1,0 +1,20 @@
+type:catalog:
+  - changed-files:
+      - any-glob-to-any-file: "packages/catalog/apis/**"
+
+type:docs:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "**/*.md"
+          - "docs/**"
+
+dependencies:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "pnpm-lock.yaml"
+          - "package.json"
+          - "packages/*/package.json"
+
+type:chore:
+  - changed-files:
+      - any-glob-to-any-file: ".github/**"

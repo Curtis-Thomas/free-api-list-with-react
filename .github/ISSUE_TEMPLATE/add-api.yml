@@ -1,0 +1,121 @@
+name: Suggest an API
+description: Propose a free API for the catalog. You can also open a PR with one JSON file instead.
+title: "Add API: "
+labels: ["type:catalog", "status:needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for suggesting an API. The fields below mirror the catalog schema (see [AGENTS.md](https://github.com/Curtis-Thomas/free-api-list-with-react/blob/main/AGENTS.md)).
+        If you would rather add it yourself, follow Track A in [CONTRIBUTING.md](https://github.com/Curtis-Thomas/free-api-list-with-react/blob/main/CONTRIBUTING.md): one JSON file, one PR.
+  - type: input
+    id: name
+    attributes:
+      label: Name
+      description: What humans call this API.
+      placeholder: Cat Facts Ninja
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: One or two sentences, 20 to 500 characters. Lead with what it does.
+    validations:
+      required: true
+  - type: input
+    id: category
+    attributes:
+      label: Category
+      description: An id from packages/catalog/categories.json (for example `animals`). Suggest a new one if none fit.
+    validations:
+      required: true
+  - type: dropdown
+    id: difficulty
+    attributes:
+      label: Difficulty
+      options:
+        - beginner
+        - intermediate
+        - advanced
+    validations:
+      required: true
+  - type: input
+    id: base-url
+    attributes:
+      label: Base URL
+      placeholder: https://api.example.com/v1
+    validations:
+      required: true
+  - type: input
+    id: documentation-url
+    attributes:
+      label: Documentation URL
+      placeholder: https://example.com/docs
+    validations:
+      required: true
+  - type: dropdown
+    id: auth
+    attributes:
+      label: Authentication
+      options:
+        - none
+        - api_key
+        - oauth
+        - bearer
+        - basic
+    validations:
+      required: true
+  - type: textarea
+    id: endpoints
+    attributes:
+      label: Endpoints
+      description: At least one. One per line as `METHOD /path - description` (methods are GET, POST, PUT, PATCH, DELETE).
+      placeholder: "GET /things - List things"
+    validations:
+      required: true
+  - type: dropdown
+    id: pricing
+    attributes:
+      label: Pricing
+      options:
+        - free
+        - freemium
+        - trial
+    validations:
+      required: true
+  - type: dropdown
+    id: cors
+    attributes:
+      label: Works from a browser (CORS)?
+      description: Choose "unknown" if you have not tested it.
+      options:
+        - "yes"
+        - "no"
+        - unknown
+    validations:
+      required: true
+  - type: dropdown
+    id: https
+    attributes:
+      label: Supports HTTPS?
+      options:
+        - "yes"
+        - "no"
+    validations:
+      required: true
+  - type: input
+    id: tags
+    attributes:
+      label: Tags
+      description: A few short keywords, comma separated.
+      placeholder: cats, animals, facts
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched the catalog and this API is not already listed.
+          required: true
+        - label: The documentation page is public and the API is genuinely free, freemium or has a trial.
+          required: true

@@ -1,0 +1,6 @@
+# The maintainer owns everything by default.
+* @Curtis-Thomas
+
+# Catalog entries are listed separately so a curator team can be added later,
+# for example: /packages/catalog/apis/ @Curtis-Thomas @Curtis-Thomas/curators
+/packages/catalog/apis/ @Curtis-Thomas
