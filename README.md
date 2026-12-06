@@ -3,6 +3,7 @@
 [![CI](https://github.com/curtis-thomas/free-api-list-with-react/actions/workflows/ci.yml/badge.svg)](https://github.com/curtis-thomas/free-api-list-with-react/actions/workflows/ci.yml)
 [![All Contributors](https://img.shields.io/github/all-contributors/Curtis-Thomas/free-api-list-with-react?color=ee8449&style=flat-square)](#contributors)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+[![npm](https://img.shields.io/npm/v/@free-api-list/mcp-server?label=npm%20%40free-api-list%2Fmcp-server)](https://www.npmjs.com/package/@free-api-list/mcp-server)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/Curtis-Thomas/free-api-list-with-react/badge)](https://scorecard.dev/viewer/?uri=github.com/Curtis-Thomas/free-api-list-with-react)
 
 A community-maintained catalog of free public APIs, with an in-browser test harness and an MCP server that exposes the catalog to Claude (or any MCP-aware coding agent).

@@ -1,16 +1,53 @@
 {
   "name": "@free-api-list/mcp-server",
-  "version": "0.1.0",
-  "private": true,
+  "version": "0.0.0",
+  "description": "An MCP server that lets AI agents list, search and get suggestions from a catalog of free public APIs.",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "claude",
+    "free-api",
+    "public-api",
+    "api-catalog"
+  ],
+  "homepage": "https://github.com/Curtis-Thomas/free-api-list-with-react/tree/main/packages/mcp-server#readme",
+  "bugs": {
+    "url": "https://github.com/Curtis-Thomas/free-api-list-with-react/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Curtis-Thomas/free-api-list-with-react.git",
+    "directory": "packages/mcp-server"
+  },
+  "license": "MIT",
   "type": "module",
   "bin": {
-    "free-api-list-mcp": "./dist/index.js"
+    "free-api-list-mcp": "dist/index.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/server.d.ts",
+      "default": "./dist/server.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   },
   "scripts": {
     "start": "tsx src/index.ts",
-    "build": "tsc",
+    "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run --passWithNoTests"
+    "test": "vitest run --passWithNoTests",
+    "smoke": "node scripts/smoke-pack.mjs"
   },
   "dependencies": {
     "@free-api-list/catalog": "workspace:*",
