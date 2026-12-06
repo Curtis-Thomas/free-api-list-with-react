@@ -51,3 +51,6 @@ catalog-health-out/
 
 # Claude Code agent worktrees
 .claude/worktrees/
+
+# Playwright MCP snapshots/logs (QA sessions)
+.playwright-mcp/

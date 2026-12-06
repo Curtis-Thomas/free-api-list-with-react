@@ -1,6 +1,7 @@
 import {
   Box,
   Breadcrumbs,
+  Button,
   Chip,
   Divider,
   Link,
@@ -13,14 +14,19 @@ import {
   Typography,
   useTheme,
 } from "@mui/material";
+import { useState } from "react";
 import { Link as RouterLink, useParams } from "react-router";
-import { CrudTester } from "../components/CrudTester.js";
+import { CrudTester, type TesterRequest } from "../components/CrudTester.js";
+import { ImgTester, type PreviewRequest } from "../components/ImgTester.js";
 import { findApi, findCategory } from "../data/catalog.js";
+import { MONO_TEXT } from "../theme/themes.js";
 import { NotFoundPage } from "./NotFoundPage.js";
 
 export function ApiDetailPage() {
   const { categoryId, apiId } = useParams<{ categoryId: string; apiId: string }>();
   const theme = useTheme();
+  const [request, setRequest] = useState<TesterRequest | undefined>(undefined);
+  const [preview, setPreview] = useState<PreviewRequest | undefined>(undefined);
 
   if (!apiId || !categoryId) return <NotFoundPage />;
   const api = findApi(apiId);
@@ -95,11 +101,21 @@ export function ApiDetailPage() {
         {api.description}
       </Typography>
 
-      <Stack direction="row" spacing={2} sx={{ marginBottom: 2 }}>
+      <Stack
+        direction="row"
+        spacing={2}
+        useFlexGap
+        sx={{ marginBottom: 2, flexWrap: "wrap", rowGap: 1, "& a": { whiteSpace: "nowrap" } }}
+      >
         <Link href={api.documentationUrl} target="_blank" rel="noopener noreferrer">
           Documentation ↗
         </Link>
-        <Link href={api.baseUrl} target="_blank" rel="noopener noreferrer">
+        <Link
+          href={api.baseUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          sx={{ maxWidth: "100%", overflow: "hidden", textOverflow: "ellipsis" }}
+        >
           {api.baseUrl} ↗
         </Link>
       </Stack>
@@ -109,23 +125,106 @@ export function ApiDetailPage() {
       <Typography variant="h6" sx={{ color: theme.palette.text.primary, marginBottom: 1 }}>
         Endpoints
       </Typography>
-      <Table size="small" sx={{ marginBottom: 3 }}>
+      {/* Phones: stacked rows (the 4-column table is ~530px wide). Tablet and up: the table. */}
+      <Box
+        component="ul"
+        sx={{
+          display: { xs: "block", sm: "none" },
+          listStyle: "none",
+          padding: 0,
+          margin: 0,
+          marginBottom: 3,
+        }}
+      >
+        {api.endpoints.map((endpoint) => (
+          <Box
+            component="li"
+            key={`${endpoint.method} ${endpoint.path}`}
+            sx={{
+              display: "grid",
+              gridTemplateColumns: "1fr auto",
+              columnGap: 1.5,
+              rowGap: 0.5,
+              alignItems: "center",
+              paddingY: 1.5,
+              borderBottom: `1px solid ${theme.palette.divider}`,
+            }}
+          >
+            <Box sx={{ ...MONO_TEXT, minWidth: 0, overflowWrap: "anywhere" }}>
+              <Box
+                component="span"
+                sx={{ color: theme.palette.text.primary, fontWeight: 700, marginRight: 1 }}
+              >
+                {endpoint.method}
+              </Box>
+              <Box component="span" sx={{ color: theme.palette.text.secondary }}>
+                {endpoint.path}
+              </Box>
+            </Box>
+            <Button
+              size="small"
+              variant="outlined"
+              aria-label={`Try ${endpoint.method} ${endpoint.path}`}
+              onClick={() =>
+                setRequest({ method: endpoint.method, path: endpoint.path, nonce: Date.now() })
+              }
+            >
+              Try
+            </Button>
+            <Typography
+              variant="body2"
+              sx={{ gridColumn: "1 / -1", color: theme.palette.text.secondary }}
+            >
+              {endpoint.description}
+            </Typography>
+          </Box>
+        ))}
+      </Box>
+      <Table size="small" sx={{ marginBottom: 3, display: { xs: "none", sm: "table" } }}>
         <TableHead>
           <TableRow>
             <TableCell sx={{ color: theme.palette.text.primary }}>Method</TableCell>
             <TableCell sx={{ color: theme.palette.text.primary }}>Path</TableCell>
             <TableCell sx={{ color: theme.palette.text.primary }}>Description</TableCell>
+            <TableCell sx={{ color: theme.palette.text.primary }}>
+              <Box
+                component="span"
+                sx={{
+                  position: "absolute",
+                  width: "1px",
+                  height: "1px",
+                  overflow: "hidden",
+                  clip: "rect(0 0 0 0)",
+                }}
+              >
+                Actions
+              </Box>
+            </TableCell>
           </TableRow>
         </TableHead>
         <TableBody>
           {api.endpoints.map((endpoint) => (
             <TableRow key={`${endpoint.method} ${endpoint.path}`}>
-              <TableCell sx={{ color: theme.palette.text.secondary }}>{endpoint.method}</TableCell>
-              <TableCell sx={{ color: theme.palette.text.secondary, fontFamily: "monospace" }}>
+              <TableCell sx={{ ...MONO_TEXT, color: theme.palette.text.primary, fontWeight: 700 }}>
+                {endpoint.method}
+              </TableCell>
+              <TableCell sx={{ ...MONO_TEXT, color: theme.palette.text.secondary }}>
                 {endpoint.path}
               </TableCell>
               <TableCell sx={{ color: theme.palette.text.secondary }}>
                 {endpoint.description}
+              </TableCell>
+              <TableCell align="right">
+                <Button
+                  size="small"
+                  variant="outlined"
+                  aria-label={`Try ${endpoint.method} ${endpoint.path}`}
+                  onClick={() =>
+                    setRequest({ method: endpoint.method, path: endpoint.path, nonce: Date.now() })
+                  }
+                >
+                  Try
+                </Button>
               </TableCell>
             </TableRow>
           ))}
@@ -136,10 +235,21 @@ export function ApiDetailPage() {
         Test the API
       </Typography>
       <CrudTester
+        key={api.id}
         baseUrl={api.baseUrl}
         defaultPath={api.endpoints[0]?.path ?? ""}
         defaultUseProxy={api.cors === "no"}
+        request={request}
+        onPreviewImage={(url) => setPreview({ url, nonce: Date.now() })}
       />
+      {preview && (
+        <>
+          <Typography variant="h6" sx={{ color: theme.palette.text.primary, marginTop: 3 }}>
+            Image previewer
+          </Typography>
+          <ImgTester key={api.id} request={preview} />
+        </>
+      )}
     </Box>
   );
 }

@@ -3,7 +3,7 @@ import { expect, test } from "./fixtures";
 test.describe("catalog browsing", () => {
   test("home renders the catalog", async ({ page }) => {
     await page.goto("./");
-    await expect(page.getByRole("heading", { level: 4, name: "Free API List" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Free API List" })).toBeVisible();
     await expect(page.getByText(/Showing \d+ of \d+ APIs/)).toBeVisible();
     await expect(page.getByRole("link", { name: /A Biblia Digital/ })).toBeVisible();
   });
@@ -30,11 +30,11 @@ test.describe("catalog browsing", () => {
 
   test("search filters the cards", async ({ page }) => {
     await page.goto("./");
-    await page.getByRole("textbox", { name: "Search APIs" }).fill("biblia");
+    await page.getByRole("searchbox", { name: "Search APIs" }).fill("biblia");
     await expect(page.getByText(/Showing 1 of \d+ APIs/)).toBeVisible();
     await expect(page.getByRole("link", { name: /A Biblia Digital/ })).toBeVisible();
 
-    await page.getByRole("textbox", { name: "Search APIs" }).fill("zzz-no-such-api");
+    await page.getByRole("searchbox", { name: "Search APIs" }).fill("zzz-no-such-api");
     await expect(page.getByText(/Showing 0 of \d+ APIs/)).toBeVisible();
   });
 
@@ -42,7 +42,7 @@ test.describe("catalog browsing", () => {
     await page.goto("books/abibliadigital");
     await expect(page.getByRole("heading", { level: 4, name: "A Biblia Digital" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Endpoints" })).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Testing Box" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Test the API" })).toBeVisible();
     await expect(page.getByRole("textbox", { name: "Base URL" })).toHaveValue(
       "https://www.abibliadigital.com.br/api",
     );
@@ -78,7 +78,7 @@ test.describe("app shell", () => {
     await page.goto("no/such/page/at-all");
     await expect(page.getByRole("heading", { name: "Not found" })).toBeVisible();
     await page.getByRole("link", { name: "Go home" }).click();
-    await expect(page.getByRole("heading", { level: 4, name: "Free API List" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Free API List" })).toBeVisible();
   });
 
   test("unknown API in a real category is not found", async ({ page }) => {

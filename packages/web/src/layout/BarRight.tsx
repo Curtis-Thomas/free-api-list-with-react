@@ -1,7 +1,6 @@
 import {
   Box,
   FormControl,
-  InputLabel,
   Link,
   MenuItem,
   Select,
@@ -9,12 +8,14 @@ import {
   Typography,
   useTheme,
 } from "@mui/material";
+import { useId } from "react";
 import { useThemeId } from "../theme/ThemeContext.js";
 import { isThemeId, THEME_IDS, THEME_LABELS } from "../theme/themes.js";
 
 export function BarRight() {
   const theme = useTheme();
   const { themeId, setThemeId } = useThemeId();
+  const labelId = useId();
 
   const onChange = (event: SelectChangeEvent<string>) => {
     const value = event.target.value;
@@ -25,10 +26,11 @@ export function BarRight() {
 
   return (
     <Box sx={{ padding: 2, color: theme.palette.text.primary }}>
-      <Typography variant="overline">Theme</Typography>
-      <FormControl fullWidth size="small" sx={{ mt: 1 }}>
-        <InputLabel id="theme-select-label">Theme</InputLabel>
-        <Select labelId="theme-select-label" value={themeId} label="Theme" onChange={onChange}>
+      <Typography id={labelId} variant="overline" component="p">
+        Theme
+      </Typography>
+      <FormControl fullWidth size="small" sx={{ mt: 0.5 }}>
+        <Select labelId={labelId} value={themeId} onChange={onChange}>
           {THEME_IDS.map((id) => (
             <MenuItem key={id} value={id}>
               {THEME_LABELS[id]}

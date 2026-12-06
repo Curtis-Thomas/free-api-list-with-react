@@ -59,7 +59,11 @@ export function DocsPage() {
         if (err instanceof DOMException && err.name === "AbortError") return;
         setError(err instanceof Error ? err.message : String(err));
       })
-      .finally(() => setLoading(false));
+      .finally(() => {
+        // An aborted fetch (unmount, or StrictMode's double effect) must not end the
+        // loading state, or an empty table flashes before the real request finishes.
+        if (!controller.signal.aborted) setLoading(false);
+      });
     return () => controller.abort();
   }, []);
 
@@ -115,10 +119,17 @@ export function DocsPage() {
         </Alert>
       )}
 
-      {!loading && !error && (
+      {!loading && !error && contributors.length === 0 && (
+        <Typography variant="body2" sx={{ color: theme.palette.text.secondary }}>
+          GitHub didn't return any contributors.
+        </Typography>
+      )}
+
+      {!loading && !error && contributors.length > 0 && (
         <TableContainer
           component={Paper}
-          sx={{ backgroundColor: theme.palette.background.default }}
+          variant="outlined"
+          sx={{ backgroundColor: "transparent", borderRadius: "10px" }}
         >
           <Table>
             <TableHead>
