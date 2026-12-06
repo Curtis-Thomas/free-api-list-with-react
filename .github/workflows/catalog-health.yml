@@ -65,7 +65,7 @@ jobs:
           summary_json=$(cat "$REPORT_DIR/health-summary.json")
 
           # Make sure the label exists (no-op if it already does).
-          gh label create "$ISSUE_LABEL" --color FBCA04 \
+          gh label create "$ISSUE_LABEL" --color e99695 \
             --description "Automated catalog health report" 2>/dev/null || true
 
           existing=$(gh issue list --label "$ISSUE_LABEL" --state open \

@@ -64,7 +64,7 @@ export function buildServer({
     "suggest_apis_for_task",
     {
       description:
-        "Given a natural-language task description, suggest 3–5 catalog APIs with a one-line rationale per recommendation.",
+        "Given a natural-language task description, suggest up to 5 catalog APIs with a one-line rationale per recommendation.",
       inputSchema: suggestApisInputSchema,
     },
     async (input) => jsonContent(suggestApis(apis, input)),
