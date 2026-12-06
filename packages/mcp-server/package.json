@@ -1,6 +1,6 @@
 {
   "name": "@free-api-list/mcp-server",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "An MCP server that lets AI agents list, search and get suggestions from a catalog of free public APIs.",
   "keywords": [
     "mcp",
