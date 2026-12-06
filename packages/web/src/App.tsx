@@ -1,5 +1,5 @@
 import { Box } from "@mui/material";
-import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router";
 import { AppLayout } from "./layout/AppLayout.js";
 import { ApiDetailPage } from "./pages/ApiDetailPage.js";
 import { CategoryPage } from "./pages/CategoryPage.js";

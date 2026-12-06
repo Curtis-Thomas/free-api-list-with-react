@@ -1,7 +1,7 @@
 import CssBaseline from "@mui/material/CssBaseline";
 import { ThemeProvider as MuiThemeProvider } from "@mui/material/styles";
-import { type ReactNode, createContext, useContext, useEffect, useMemo, useState } from "react";
-import { DEFAULT_THEME, type ThemeId, getTheme, isThemeId } from "./themes.js";
+import { createContext, type ReactNode, useContext, useEffect, useMemo, useState } from "react";
+import { DEFAULT_THEME, getTheme, isThemeId, type ThemeId } from "./themes.js";
 
 const STORAGE_KEY = "theme";
 

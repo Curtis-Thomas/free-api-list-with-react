@@ -13,7 +13,7 @@ import {
   Typography,
   useTheme,
 } from "@mui/material";
-import { Link as RouterLink, useParams } from "react-router-dom";
+import { Link as RouterLink, useParams } from "react-router";
 import { CrudTester } from "../components/CrudTester.js";
 import { findApi, findCategory } from "../data/catalog.js";
 import { NotFoundPage } from "./NotFoundPage.js";

@@ -1,4 +1,4 @@
-import { Navigate, useParams } from "react-router-dom";
+import { Navigate, useParams } from "react-router";
 import { APIS, CATEGORIES } from "../data/catalog.js";
 import { NotFoundPage } from "./NotFoundPage.js";
 

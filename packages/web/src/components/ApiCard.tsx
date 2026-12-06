@@ -8,7 +8,7 @@ import {
   Typography,
   useTheme,
 } from "@mui/material";
-import { Link as RouterLink } from "react-router-dom";
+import { Link as RouterLink } from "react-router";
 
 export function ApiCard({ api }: { api: ApiEntry }) {
   const theme = useTheme();
@@ -27,7 +27,14 @@ export function ApiCard({ api }: { api: ApiEntry }) {
         sx={{ height: "100%", padding: 0 }}
       >
         <CardContent>
-          <Stack direction="row" spacing={1} alignItems="center" sx={{ marginBottom: 1 }}>
+          <Stack
+            direction="row"
+            spacing={1}
+            sx={{
+              alignItems: "center",
+              marginBottom: 1,
+            }}
+          >
             <Typography variant="h6" sx={{ color: theme.palette.text.primary }}>
               {api.name}
             </Typography>

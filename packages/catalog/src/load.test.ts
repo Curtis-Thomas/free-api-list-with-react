@@ -27,18 +27,6 @@ const CATEGORIES = [
   { id: "books", label: "Books" },
 ];
 
-function setupTempCatalog(entries: Array<{ filename: string; content: unknown }>) {
-  const root = mkdtempSync(join(tmpdir(), "catalog-test-"));
-  const apisDir = join(root, "apis");
-  writeFileSync(join(root, "categories.json"), JSON.stringify(CATEGORIES, null, 2));
-  // create apis dir
-  // node:fs doesn't have a mkdir wrapper imported here, so use writeFileSync placeholder
-  // actually we need a directory:
-  // We'll lazy-import to keep the top-level imports tidy.
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
-  return { root, apisDir };
-}
-
 describe("ApiEntrySchema", () => {
   it("accepts a valid entry", () => {
     const result = ApiEntrySchema.safeParse(VALID_ENTRY);

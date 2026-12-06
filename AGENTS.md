@@ -10,7 +10,7 @@ A pnpm-workspace monorepo with three packages:
 free-api-list/
 ├── packages/
 │   ├── catalog/          # Data + Zod schema. Zero deps on React or MCP.
-│   ├── web/              # Vite + React 19 + TS + MUI 7. Consumes catalog.
+│   ├── web/              # Vite + React 19 + TS + MUI 9. Consumes catalog.
 │   └── mcp-server/       # @modelcontextprotocol/sdk. Consumes catalog.
 ```
 
@@ -155,7 +155,7 @@ For more ambitious work (adding a tool, refactoring the web app), Claude Code sh
    ┌─────────────────────┐                       ┌─────────────────────┐
    │   packages/web      │                       │  packages/mcp-server│
    │   Vite + React 19   │                       │  MCP SDK (TS)       │
-   │   MUI 7 + TS strict │                       │  stdio + Worker     │
+   │   MUI 9 + TS strict │                       │  stdio + Worker     │
    │   Reads JSON via    │                       │  list_apis          │
    │   import.meta.glob  │                       │  search_apis        │
    │   Pages: Home,      │                       │  get_api            │

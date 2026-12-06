@@ -1,7 +1,7 @@
 import type { Difficulty } from "@free-api-list/catalog";
 import { Box, Chip, Grid, MenuItem, Stack, TextField, Typography, useTheme } from "@mui/material";
 import { useMemo, useState } from "react";
-import { Link as RouterLink } from "react-router-dom";
+import { Link as RouterLink } from "react-router";
 import { ApiCard } from "../components/ApiCard.js";
 import { APIS, categoriesWithApis } from "../data/catalog.js";
 
