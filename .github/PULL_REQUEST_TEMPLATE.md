@@ -1,40 +1,24 @@
-<!--
-Hello! Pick the section that matches what you're contributing and delete the other.
--->
+## What does this PR do?
 
-## Track A — Adding an API
+<!-- One or two sentences, and a link to the issue if there is one (e.g. fixes #123). -->
 
-- **API name:**
-- **Catalog file:** `packages/catalog/apis/<your-id>.json`
-- **Category:**
-- **Docs URL:**
-- **Does it work in a browser (CORS)?**  yes / no / unknown
+## Type of change
 
-Checklist:
-- [ ] Filename matches the `id` field
-- [ ] All required fields are filled in
-- [ ] `pnpm validate` passes locally (or CI is green on this PR)
+- [ ] Catalog entry (new or updated API)
+- [ ] Code (web app, MCP server, tooling)
+- [ ] Docs
+- [ ] Dependencies / CI / chore
 
----
+## Catalog PRs
 
-## Track B — Code change
+- [ ] One API per PR, one file at `packages/catalog/apis/<id>.json`, and the filename matches `id`
+- [ ] `pnpm validate` passes (or CI is green)
+- [ ] The documentation URL is live and describes the API
+- [ ] I checked `cors` (or left it `unknown`), and the API really is free, freemium or trial
 
-### Summary
+## Code PRs
 
-<!-- 1–3 sentences on what changed and why. -->
-
-### Related issues
-
-<!-- e.g. fixes #123 -->
-
-### Test plan
-
-- [ ] `pnpm typecheck`
-- [ ] `pnpm lint`
-- [ ] `pnpm test`
-- [ ] `pnpm build`
-- [ ] Manually verified <!-- describe what you tested in the dev server or MCP client -->
-
-### Notes for the reviewer
-
-<!-- Anything subtle the reviewer should know. Tradeoffs, follow-up issues, etc. -->
+- [ ] `pnpm typecheck && pnpm lint && pnpm test && pnpm build` pass (and `pnpm test:e2e` if the web app changed)
+- [ ] Tests added or updated for the change
+- [ ] I did not touch maintainer-only files (schema, lockfile, workflows, `tsconfig.base.json`; see [AGENTS.md](../AGENTS.md))
+- [ ] Changeset added if the change affects a published package (not needed for catalog-only PRs)

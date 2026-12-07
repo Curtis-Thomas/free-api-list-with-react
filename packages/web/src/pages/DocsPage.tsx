@@ -14,6 +14,20 @@ import {
 } from "@mui/material";
 import { useEffect, useState } from "react";
 
+const REPO_URL = "https://github.com/Curtis-Thomas/free-api-list-with-react";
+const DOCS_URL = `${REPO_URL}/tree/main/docs`;
+
+const DOC_LINKS: { label: string; path: string }[] = [
+  {
+    label: "Your first catalog contribution (tutorial)",
+    path: "tutorials/first-catalog-contribution.md",
+  },
+  { label: "Add an API to the catalog", path: "how-to/add-an-api.md" },
+  { label: "Catalog schema reference", path: "reference/catalog-schema.md" },
+  { label: "MCP tools reference", path: "reference/mcp-tools.md" },
+  { label: "Architecture", path: "explanation/architecture.md" },
+];
+
 interface Contributor {
   id: number;
   login: string;
@@ -45,7 +59,11 @@ export function DocsPage() {
         if (err instanceof DOMException && err.name === "AbortError") return;
         setError(err instanceof Error ? err.message : String(err));
       })
-      .finally(() => setLoading(false));
+      .finally(() => {
+        // An aborted fetch (unmount, or StrictMode's double effect) must not end the
+        // loading state, or an empty table flashes before the real request finishes.
+        if (!controller.signal.aborted) setLoading(false);
+      });
     return () => controller.abort();
   }, []);
 
@@ -55,8 +73,39 @@ export function DocsPage() {
         Documentation
       </Typography>
       <Typography variant="body1" sx={{ color: theme.palette.text.secondary, marginBottom: 2 }}>
-        See <code>AGENTS.md</code> and <code>CONTRIBUTING.md</code> in the repository for the
-        canonical contribution guides. Below is the list of GitHub contributors to this project.
+        The project's documentation lives in the{" "}
+        <Link href={DOCS_URL} target="_blank" rel="noopener noreferrer">
+          docs folder on GitHub
+        </Link>
+        : tutorials, how-to guides, reference and explanation. To contribute, start with{" "}
+        <Link
+          href={`${REPO_URL}/blob/main/CONTRIBUTING.md`}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          CONTRIBUTING.md
+        </Link>
+        .
+      </Typography>
+      <Box
+        component="ul"
+        sx={{ color: theme.palette.text.secondary, marginTop: 0, marginBottom: 3 }}
+      >
+        {DOC_LINKS.map((doc) => (
+          <li key={doc.path}>
+            <Link
+              href={`${REPO_URL}/blob/main/docs/${doc.path}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {doc.label}
+            </Link>
+          </li>
+        ))}
+      </Box>
+
+      <Typography variant="h5" sx={{ color: theme.palette.text.primary, marginBottom: 2 }}>
+        Contributors
       </Typography>
 
       {loading && (
@@ -70,10 +119,17 @@ export function DocsPage() {
         </Alert>
       )}
 
-      {!loading && !error && (
+      {!loading && !error && contributors.length === 0 && (
+        <Typography variant="body2" sx={{ color: theme.palette.text.secondary }}>
+          GitHub didn't return any contributors.
+        </Typography>
+      )}
+
+      {!loading && !error && contributors.length > 0 && (
         <TableContainer
           component={Paper}
-          sx={{ backgroundColor: theme.palette.background.default }}
+          variant="outlined"
+          sx={{ backgroundColor: "transparent", borderRadius: "10px" }}
         >
           <Table>
             <TableHead>

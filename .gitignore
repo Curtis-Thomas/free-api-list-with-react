@@ -33,7 +33,24 @@ pnpm-debug.log*
 
 # local
 .claude/settings.local.json
+.claude/today/
 prompt.md
 
 # generated
 packages/cors-proxy/src/allowlist.generated.json
+
+# playwright
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/
+
+# catalog health output
+packages/catalog/health/
+catalog-health-out/
+
+# Claude Code agent worktrees
+.claude/worktrees/
+
+# Playwright MCP snapshots/logs (QA sessions)
+.playwright-mcp/

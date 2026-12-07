@@ -1,7 +1,24 @@
 {
   "name": "@free-api-list/catalog",
   "version": "0.1.0",
-  "private": true,
+  "description": "A Zod-validated catalog of free public APIs: the JSON entries, the schema and a loader.",
+  "keywords": [
+    "free-api",
+    "public-api",
+    "api-catalog",
+    "api-list",
+    "zod"
+  ],
+  "homepage": "https://github.com/Curtis-Thomas/free-api-list-with-react/tree/main/packages/catalog#readme",
+  "bugs": {
+    "url": "https://github.com/Curtis-Thomas/free-api-list-with-react/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Curtis-Thomas/free-api-list-with-react.git",
+    "directory": "packages/catalog"
+  },
+  "license": "MIT",
   "type": "module",
   "main": "./src/index.ts",
   "types": "./src/index.ts",
@@ -13,20 +30,52 @@
     "./load": {
       "types": "./src/load.ts",
       "default": "./src/load.ts"
+    },
+    "./categories.json": "./categories.json",
+    "./apis/*.json": "./apis/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "apis/*.json",
+    "categories.json"
+  ],
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true,
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./load": {
+        "types": "./dist/load.d.ts",
+        "default": "./dist/load.js"
+      },
+      "./categories.json": "./categories.json",
+      "./apis/*.json": "./apis/*.json",
+      "./package.json": "./package.json"
     }
   },
   "scripts": {
+    "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
     "test": "vitest run --passWithNoTests",
-    "validate": "tsx scripts/validate.ts"
+    "validate": "tsx scripts/validate.ts",
+    "health": "tsx scripts/check-health.ts"
   },
   "dependencies": {
-    "zod": "^3.23.8"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@types/node": "^22.9.0",
-    "tsx": "^4.19.2",
-    "typescript": "^5.6.3",
-    "vitest": "^2.1.5"
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
   }
 }

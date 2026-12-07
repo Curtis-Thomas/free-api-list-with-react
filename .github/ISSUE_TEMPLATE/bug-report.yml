@@ -1,0 +1,48 @@
+name: Bug report
+description: Something in the website, MCP server or catalog is broken.
+title: "Bug: "
+labels: ["type:bug", "status:needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this. For a dead link or wrong catalog data, say which API entry it is.
+        Security problems do not belong here; see the [security policy](https://github.com/Curtis-Thomas/free-api-list-with-react/security/policy).
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where is the bug?
+      options:
+        - Website
+        - MCP server
+        - Catalog data (wrong or dead entry)
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you expect, and what did you see instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Go to ...
+        2. Click ...
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system, browser and version, Node version for the MCP server.
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots, logs or links
+      description: Drag images in or paste console output.

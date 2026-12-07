@@ -1,9 +1,10 @@
 import type { Difficulty } from "@free-api-list/catalog";
 import { Box, Chip, Grid, MenuItem, Stack, TextField, Typography, useTheme } from "@mui/material";
 import { useMemo, useState } from "react";
-import { Link as RouterLink } from "react-router-dom";
+import { Link as RouterLink } from "react-router";
 import { ApiCard } from "../components/ApiCard.js";
 import { APIS, categoriesWithApis } from "../data/catalog.js";
+import { HEADER_HEIGHT } from "../layout/Header.js";
 
 const DIFFICULTIES: Array<Difficulty | "all"> = ["all", "beginner", "intermediate", "advanced"];
 
@@ -31,20 +32,50 @@ export function HomePage() {
 
   return (
     <Box>
-      <Typography variant="h4" sx={{ color: theme.palette.text.primary, marginBottom: 1 }}>
+      {/* The wordmark in the header is the visible title; this keeps a page heading for screen readers. */}
+      <Typography
+        variant="h1"
+        sx={{
+          position: "absolute",
+          width: "1px",
+          height: "1px",
+          overflow: "hidden",
+          clip: "rect(0 0 0 0)",
+          whiteSpace: "nowrap",
+        }}
+      >
         Free API List
       </Typography>
-      <Typography variant="body1" sx={{ color: theme.palette.text.secondary, marginBottom: 3 }}>
+      <Typography variant="body1" sx={{ color: theme.palette.text.secondary, paddingTop: 2 }}>
         A community-maintained catalog of free public APIs with an in-browser test harness.
       </Typography>
 
-      <Stack direction={{ xs: "column", sm: "row" }} spacing={2} sx={{ marginBottom: 3 }}>
+      <Box
+        sx={{
+          // Phones: search on its own row, filters side by side, and nothing pinned
+          // (a pinned stack would eat a quarter of the screen). Pinned from tablet up.
+          display: "grid",
+          gridTemplateColumns: {
+            xs: "1fr 1fr",
+            sm: "minmax(220px, 1.4fr) minmax(150px, 1fr) minmax(170px, 1fr)",
+          },
+          maxWidth: { sm: 760 },
+          gap: 2,
+          position: { xs: "static", sm: "sticky" },
+          top: HEADER_HEIGHT,
+          zIndex: 1,
+          backgroundColor: theme.palette.background.default,
+          paddingY: 2,
+          marginBottom: 1,
+        }}
+      >
         <TextField
           label="Search APIs"
+          type="search"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           size="small"
-          sx={{ minWidth: 220 }}
+          sx={{ gridColumn: { xs: "1 / -1", sm: "auto" } }}
         />
         <TextField
           label="Difficulty"
@@ -52,7 +83,6 @@ export function HomePage() {
           value={difficulty}
           onChange={(e) => setDifficulty(e.target.value as Difficulty | "all")}
           size="small"
-          sx={{ minWidth: 160 }}
         >
           {DIFFICULTIES.map((d) => (
             <MenuItem key={d} value={d}>
@@ -66,7 +96,6 @@ export function HomePage() {
           value={categoryFilter}
           onChange={(e) => setCategoryFilter(e.target.value)}
           size="small"
-          sx={{ minWidth: 200 }}
         >
           <MenuItem value="all">all</MenuItem>
           {categories.map(({ category }) => (
@@ -75,9 +104,26 @@ export function HomePage() {
             </MenuItem>
           ))}
         </TextField>
-      </Stack>
+      </Box>
 
-      <Stack direction="row" spacing={1} sx={{ flexWrap: "wrap", marginBottom: 2 }}>
+      <Stack
+        direction="row"
+        spacing={1}
+        useFlexGap
+        component="nav"
+        aria-label="Categories"
+        sx={{
+          // Phones: one swipeable row instead of ~7 wrapped rows above the results.
+          flexWrap: { xs: "nowrap", sm: "wrap" },
+          overflowX: { xs: "auto", sm: "visible" },
+          marginX: { xs: -2, sm: 0 },
+          paddingX: { xs: 2, sm: 0 },
+          paddingBottom: { xs: 1, sm: 0 },
+          marginBottom: 1.5,
+          scrollbarWidth: { xs: "none", sm: "auto" },
+          "& > *": { flexShrink: 0 },
+        }}
+      >
         {categories.map(({ category, count }) => (
           <Chip
             key={category.id}
@@ -86,11 +132,7 @@ export function HomePage() {
             to={`/${category.id}`}
             clickable
             variant="outlined"
-            sx={{
-              color: theme.palette.text.primary,
-              borderColor: theme.palette.text.primary,
-              mb: 1,
-            }}
+            sx={{ color: theme.palette.text.primary }}
           />
         ))}
       </Stack>

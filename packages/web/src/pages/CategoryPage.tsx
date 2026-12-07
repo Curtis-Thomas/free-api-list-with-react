@@ -1,5 +1,5 @@
 import { Box, Breadcrumbs, Grid, Link, Typography, useTheme } from "@mui/material";
-import { Link as RouterLink, useParams } from "react-router-dom";
+import { Link as RouterLink, useParams } from "react-router";
 import { ApiCard } from "../components/ApiCard.js";
 import { apisInCategory, findCategory } from "../data/catalog.js";
 import { NotFoundPage } from "./NotFoundPage.js";

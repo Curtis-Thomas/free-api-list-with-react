@@ -1,0 +1,98 @@
+name: Catalog health
+
+on:
+  schedule:
+    # Mondays 06:17 UTC
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: catalog-health
+  cancel-in-progress: false
+
+jobs:
+  health:
+    name: probe catalog URLs and CORS
+    if: github.repository == 'Curtis-Thomas/free-api-list-with-react'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      issues: write
+    env:
+      ISSUE_LABEL: catalog-health
+      ISSUE_TITLE: Catalog health report
+      REPORT_DIR: catalog-health-out
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: "pnpm"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Run catalog health check
+        run: pnpm health -- --out "$GITHUB_WORKSPACE/$REPORT_DIR"
+
+      - name: Upload health report
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: catalog-health
+          path: |
+            catalog-health-out/health-report.json
+            catalog-health-out/health-report.md
+          retention-days: 30
+
+      - name: Open, update or close the tracking issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+
+          findings=$(jq '.findings | length' "$REPORT_DIR/health-report.json")
+          summary_json=$(cat "$REPORT_DIR/health-summary.json")
+
+          # Make sure the label exists (no-op if it already does).
+          gh label create "$ISSUE_LABEL" --color e99695 \
+            --description "Automated catalog health report" 2>/dev/null || true
+
+          existing=$(gh issue list --label "$ISSUE_LABEL" --state open \
+            --json number --jq '.[0].number // empty')
+
+          body_file="$RUNNER_TEMP/issue-body.md"
+          {
+            cat "$REPORT_DIR/health-report.md"
+            echo
+            echo "Workflow run: $RUN_URL (artifact \`catalog-health\` has the full JSON report)."
+            echo
+            echo "<!-- health-json"
+            echo "$summary_json"
+            echo "-->"
+          } > "$body_file"
+
+          if [ "$findings" -gt 0 ]; then
+            if [ -n "$existing" ]; then
+              gh issue edit "$existing" --title "$ISSUE_TITLE" --body-file "$body_file"
+              echo "Updated issue #$existing"
+            else
+              gh issue create --title "$ISSUE_TITLE" --label "$ISSUE_LABEL" --body-file "$body_file"
+            fi
+          elif [ -n "$existing" ]; then
+            gh issue comment "$existing" \
+              --body "All catalog entries are healthy as of $(date -u +%F) ($RUN_URL). Closing."
+            gh issue close "$existing"
+          else
+            echo "No findings and no open tracking issue: nothing to do."
+          fi

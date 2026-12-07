@@ -1,2 +1,8 @@
 packages:
   - "packages/*"
+
+allowBuilds:
+  esbuild: true
+  workerd: true
+  "@biomejs/biome": false
+  sharp: false
