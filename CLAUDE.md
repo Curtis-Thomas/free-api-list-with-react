@@ -16,9 +16,10 @@ These are checked in under `.claude/`; [`docs/reference/agents-and-skills.md`](.
 
 - **`/today`** ([`.claude/skills/today/`](./.claude/skills/today/SKILL.md)): daily triage. It gathers repo state read-only, shows a one-screen prioritized plan, dispatches agents on `go`, and runs each GitHub write only after it's confirmed. How-to: [`docs/how-to/triage-with-today.md`](./docs/how-to/triage-with-today.md).
 - **`/qa`** ([`.claude/skills/qa/`](./.claude/skills/qa/SKILL.md)): live QA against the running app, using the Playwright MCP from `.mcp.json`. Fixes during the loop, tests at the end. How-to: [`docs/how-to/run-a-qa-session.md`](./docs/how-to/run-a-qa-session.md).
+- **`/wrap`** ([`.claude/skills/wrap/`](./.claude/skills/wrap/SKILL.md)): closes a session that went past `/today`'s action list. It re-checks what was done, puts the checkout back on an up-to-date `main`, saves the `/today` snapshot and prints a one-screen summary. No GitHub writes, no commits.
 - **Agents** in [`.claude/agents/`](./.claude/agents/): `oss-moderator` (first review of a PR or issue), `catalog-curator` (verifies one catalog entry), `docs-maintainer` (docs drift review; writes docs only when asked).
 
-Both skills set `disable-model-invocation: true`: only the maintainer starts them. Nothing is posted, merged, closed or labeled on GitHub without explicit maintainer confirmation of that specific action. Shared permissions are in `.claude/settings.json`; `gh` write commands, `git push` and publishing are under `ask`.
+All three skills set `disable-model-invocation: true`: only the maintainer starts them. Nothing is posted, merged, closed or labeled on GitHub without explicit maintainer confirmation of that specific action. Shared permissions are in `.claude/settings.json`; `gh` write commands, `git push` and publishing are under `ask`.
 
 ## Common prompts
 
@@ -35,6 +36,8 @@ Concrete examples a contributor or the maintainer might paste:
 > /today
 
 > /today noapi
+
+> /wrap re-check daily-cat-facts on 22 Dec
 
 > /qa the category page on mobile
 

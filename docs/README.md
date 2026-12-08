@@ -37,7 +37,7 @@ Dry, complete facts, structured like the code.
 | [MCP tools](./reference/mcp-tools.md) | The four MCP tools: inputs, outputs, errors. |
 | [Scripts](./reference/scripts.md) | Every root and package `pnpm` script. |
 | [Labels](./reference/labels.md) | Every GitHub label and what applies it. |
-| [Agents and skills](./reference/agents-and-skills.md) | The three Claude Code agents and two skills: purpose, tools, model, limits. |
+| [Agents and skills](./reference/agents-and-skills.md) | The three Claude Code agents and three skills: purpose, tools, model, limits. |
 
 ## Explanation: understand the design
 

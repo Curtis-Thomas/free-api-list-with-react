@@ -105,6 +105,7 @@ Day-to-day upkeep runs through Claude Code skills and agents checked into [`.cla
 
 - **`/today`**: the daily triage. It briefs first and acts only after you confirm. See [Triage the repo with `/today`](./docs/how-to/triage-with-today.md).
 - **`/qa`**: a live QA session on the running web app. See [Run a live QA session with `/qa`](./docs/how-to/run-a-qa-session.md).
+- **`/wrap`**: closes a session that went past `/today`'s action list. It summarizes what was done, tidies the checkout and saves the triage snapshot. See [Agents and skills](./docs/reference/agents-and-skills.md#wrap).
 - **Agents** `oss-moderator`, `catalog-curator` and `docs-maintainer`: what each does, its tools and its limits are in [Agents and skills](./docs/reference/agents-and-skills.md).
 
 Releases, the CORS proxy and the health check have their own guides: [Cut a release](./docs/how-to/cut-a-release.md), [Deploy the CORS proxy Worker](./docs/how-to/deploy-the-cors-worker.md), [Run the catalog health check](./docs/how-to/run-the-health-check.md). One-time setup lives in [`DEPLOY.md`](./DEPLOY.md).

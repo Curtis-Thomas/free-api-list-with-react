@@ -37,12 +37,13 @@ Source: [`.claude/agents/`](../../.claude/agents/) and [`.claude/skills/`](../..
 
 ## Skills
 
-Both skills set `disable-model-invocation: true`, so only a person typing the slash command starts them.
+All three skills set `disable-model-invocation: true`, so only a person typing the slash command starts them.
 
 | Skill | File | Argument | Pre-approved tools (`allowed-tools`) |
 | --- | --- | --- | --- |
 | `/today` | [`today/SKILL.md`](../../.claude/skills/today/SKILL.md), helper [`gather.mjs`](../../.claude/skills/today/gather.mjs) | `[noapi]` | `node .claude/skills/today/gather.mjs` (with and without `--commit-snapshot`), `gh pr view`, `gh pr diff`, `gh pr checks`, `gh issue view`, `gh run view` |
 | `/qa` | [`qa/SKILL.md`](../../.claude/skills/qa/SKILL.md) | `[focus area]` | `pnpm install`, `lint`, `typecheck`, `validate`, `test`, `build`, `test:e2e`; `git status`, `git diff`, `git branch`, `git log` |
+| `/wrap` | [`wrap/SKILL.md`](../../.claude/skills/wrap/SKILL.md) | `[note for tomorrow]` | `node .claude/skills/today/gather.mjs --commit-snapshot`; `git status`, `git branch`, `git log`, `git fetch --prune`, `git switch main`, `git pull --ff-only`; `gh pr view`, `gh pr checks`, `gh issue view`, `gh run list` |
 
 ### `/today`
 
@@ -59,6 +60,12 @@ Both skills set `disable-model-invocation: true`, so only a person typing the sl
 - **Loop:** reproduce → find cause → fix source → confirm through HMR → log → tally. No tests, typecheck, lint or build during the loop.
 - **Ending (on "done"):** writes Playwright regression specs in `packages/web/e2e/`, runs `pnpm lint && pnpm typecheck && pnpm validate && pnpm test && pnpm build && pnpm test:e2e` once, fixes and reruns (at most two rounds), reports, offers one `fix(web): qa session <date> — …` commit, then stops the dev server and closes the browser.
 - **Limits:** never runs `pnpm dev` in the foreground; no commit or push without an OK; stays in `packages/web/` unless agreed; never touches `schema.ts`.
+
+### `/wrap`
+
+- **When:** at the end of a session that went past `/today`'s action list (a fix PR, merges, dismissed alerts). A triage that stops at the action list can end with `/today`'s own `wrap` reply instead.
+- **Steps:** re-checks the live state of every PR, issue and run it will mention → tidies the checkout (switches to `main` and fast-forwards when the tree is clean; offers, with one confirmation, to delete local branches whose PR is merged and whose remote is gone) → saves the `/today` snapshot → records lasting decisions in memory → one-screen summary (done, waiting on you, clears by itself, local state).
+- **Limits:** no GitHub writes; no commits or stashes; never offers to delete a branch without a merged PR; leaves uncommitted work alone.
 
 ## Permissions (`.claude/settings.json`)
 
