@@ -6,13 +6,14 @@ So the repo carries a small set of Claude Code agents and skills that do the rea
 
 ## The pieces
 
-There are three agents and two skills, in `.claude/`:
+There are three agents and three skills, in `.claude/`:
 
 - **`oss-moderator`** is the first reviewer for a PR or issue. It works out what kind of change it is, checks scope and conventions, and drafts a verdict and a comment.
 - **`catalog-curator`** verifies a single catalog entry against reality: is the docs URL live, is it really free, does the API send CORS headers, is it a duplicate?
 - **`docs-maintainer`** (a fictional persona, Wren Halloway) checks whether a change has made the docs wrong, and writes docs when asked. It works by the Diátaxis framework (diataxis.fr), which is also how these docs are organised.
 - **`/today`** is the maintainer's daily entry point. It gathers the repo's state, ranks what needs attention, and runs the agents on the items the maintainer picks.
 - **`/qa`** is a live session where the maintainer points at UI problems in a running app and Claude fixes them on the spot, then writes regression tests at the end.
+- **`/wrap`** closes a working session. It re-checks what actually happened, tidies the checkout and saves the snapshot `/today` diffs against next time. It writes nothing to GitHub.
 
 ## How they connect
 

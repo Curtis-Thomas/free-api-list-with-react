@@ -167,6 +167,8 @@ Rules:
 
 ## Step 5: wrap
 
+If the session kept going past the action list (fix PRs, merges, dismissed alerts), point the maintainer to `/wrap`, which covers this step and checks the rest.
+
 1. Summarize in at most 8 lines: what was done (action ids and URLs), what was deferred and why, and what's still waiting on the maintainer ("you" items).
 2. Promote the snapshot so the next run diffs against today:
 

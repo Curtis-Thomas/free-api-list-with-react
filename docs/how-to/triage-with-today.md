@@ -44,6 +44,8 @@ This guide is for the maintainer. `/today` gathers the repo's state, shows a pri
 
 7. Read the wrap-up: what was done (with links), what was deferred, and what's still yours. Claude then saves the snapshot, so tomorrow's brief shows changes since today.
 
+   If you kept working after the action list (opened a fix PR, merged, dismissed alerts), finish with `/wrap` instead. It re-checks everything that happened, puts your checkout back on an up-to-date `main`, saves the snapshot and lists what's still yours.
+
 ## Tips
 
 - Comments are posted under your name. Edit drafts until they sound like you.
