@@ -82,6 +82,6 @@ test.describe("phone layout", () => {
   test("the first result is above the fold", async ({ page }) => {
     // qa 2026-12-06 #17
     await page.goto("./");
-    await expect(page.getByRole("link", { name: /A Biblia Digital/ })).toBeInViewport();
+    await expect(page.getByRole("link", { name: /Administrative Divisions DB/ })).toBeInViewport();
   });
 });

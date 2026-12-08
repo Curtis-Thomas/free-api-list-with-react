@@ -12,7 +12,7 @@ test("CRUD tester renders a stubbed GET response", async ({ page }) => {
     }),
   );
 
-  await page.goto("books/abibliadigital");
+  await page.goto("books/gutendex");
   await page.getByRole("textbox", { name: "Base URL" }).fill("https://stub-api.example.test");
   await page.getByRole("textbox", { name: "Endpoint" }).fill("/v1/items");
   await page.getByRole("button", { name: "Send" }).click();
@@ -45,7 +45,7 @@ test("CRUD tester sends a stubbed POST body", async ({ page }) => {
     });
   });
 
-  await page.goto("books/abibliadigital");
+  await page.goto("books/gutendex");
   await page.getByRole("combobox", { name: "Method" }).click();
   await page.getByRole("option", { name: "POST" }).click();
   await page.getByRole("textbox", { name: "Base URL" }).fill("https://stub-api.example.test");
@@ -61,7 +61,7 @@ test("CRUD tester sends a stubbed POST body", async ({ page }) => {
 test("CRUD tester shows an error when the request fails", async ({ page }) => {
   await page.route(STUB_URL, (route) => route.abort("failed"));
 
-  await page.goto("books/abibliadigital");
+  await page.goto("books/gutendex");
   await page.getByRole("textbox", { name: "Base URL" }).fill("https://stub-api.example.test");
   await page.getByRole("textbox", { name: "Endpoint" }).fill("/v1/items");
   await page.getByRole("button", { name: "Send" }).click();
