@@ -5,7 +5,7 @@ test.describe("catalog browsing", () => {
     await page.goto("./");
     await expect(page.getByRole("heading", { level: 1, name: "Free API List" })).toBeVisible();
     await expect(page.getByText(/Showing \d+ of \d+ APIs/)).toBeVisible();
-    await expect(page.getByRole("link", { name: /A Biblia Digital/ })).toBeVisible();
+    await expect(page.getByRole("link", { name: /Gutendex/ })).toBeVisible();
   });
 
   test("category chip navigates to the category page", async ({ page }) => {
@@ -13,7 +13,7 @@ test.describe("catalog browsing", () => {
     await page.getByRole("link", { name: /^Books \(\d+\)$/ }).click();
     await expect(page).toHaveURL(/\/free-api-list-with-react\/books$/);
     await expect(page.getByRole("heading", { level: 4, name: "Books" })).toBeVisible();
-    await expect(page.getByRole("link", { name: /A Biblia Digital/ })).toBeVisible();
+    await expect(page.getByRole("link", { name: /Gutendex/ })).toBeVisible();
     await expect(page.getByRole("link", { name: /Amiibo/ })).toHaveCount(0);
   });
 
@@ -24,35 +24,35 @@ test.describe("catalog browsing", () => {
     await page.getByRole("combobox", { name: "Category" }).click();
     await page.getByRole("option", { name: "Books" }).click();
     await expect(counter).not.toHaveText(before);
-    await expect(page.getByRole("link", { name: /A Biblia Digital/ })).toBeVisible();
+    await expect(page.getByRole("link", { name: /Gutendex/ })).toBeVisible();
     await expect(page.getByRole("link", { name: /Amiibo/ })).toHaveCount(0);
   });
 
   test("search filters the cards", async ({ page }) => {
     await page.goto("./");
-    await page.getByRole("searchbox", { name: "Search APIs" }).fill("biblia");
+    await page.getByRole("searchbox", { name: "Search APIs" }).fill("gutendex");
     await expect(page.getByText(/Showing 1 of \d+ APIs/)).toBeVisible();
-    await expect(page.getByRole("link", { name: /A Biblia Digital/ })).toBeVisible();
+    await expect(page.getByRole("link", { name: /Gutendex/ })).toBeVisible();
 
     await page.getByRole("searchbox", { name: "Search APIs" }).fill("zzz-no-such-api");
     await expect(page.getByText(/Showing 0 of \d+ APIs/)).toBeVisible();
   });
 
   test("API detail page loads via deep link", async ({ page }) => {
-    await page.goto("books/abibliadigital");
-    await expect(page.getByRole("heading", { level: 4, name: "A Biblia Digital" })).toBeVisible();
+    await page.goto("books/gutendex");
+    await expect(page.getByRole("heading", { level: 4, name: "Gutendex" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Endpoints" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Test the API" })).toBeVisible();
     await expect(page.getByRole("textbox", { name: "Base URL" })).toHaveValue(
-      "https://www.abibliadigital.com.br/api",
+      "https://gutendex.com",
     );
   });
 
   test("clicking a card opens its detail page", async ({ page }) => {
     await page.goto("./");
-    await page.getByRole("link", { name: /A Biblia Digital/ }).click();
-    await expect(page).toHaveURL(/\/books\/abibliadigital$/);
-    await expect(page.getByRole("heading", { level: 4, name: "A Biblia Digital" })).toBeVisible();
+    await page.getByRole("link", { name: /Gutendex/ }).click();
+    await expect(page).toHaveURL(/\/books\/gutendex$/);
+    await expect(page.getByRole("heading", { level: 4, name: "Gutendex" })).toBeVisible();
   });
 });
 

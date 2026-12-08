@@ -5,7 +5,7 @@
   "category": "animals",
   "difficulty": "beginner",
   "baseUrl": "https://catfact.ninja",
-  "documentationUrl": "https://catfact.ninja/docs/api-docs.json",
+  "documentationUrl": "https://catfact.ninja/docs",
   "auth": { "required": false, "type": "none" },
   "endpoints": [{ "path": "/fact", "method": "GET", "description": "Retrieve a random cat fact" }],
   "tags": ["cats", "facts"],

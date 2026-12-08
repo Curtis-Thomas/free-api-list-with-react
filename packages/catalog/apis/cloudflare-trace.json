@@ -1,11 +1,11 @@
 {
   "id": "cloudflare-trace",
   "name": "Cloudflare Trace",
-  "description": "Returns the requester's IP address, timestamp, user agent, country code, IATA, HTTP version, TLS version, and more. Plain text, not JSON.",
+  "description": "Plain-text diagnostic endpoint that returns the caller's IP address, Cloudflare data center (colo), country, HTTP and TLS version and similar request metadata. Handy for connectivity checks and debugging.",
   "category": "development",
   "difficulty": "beginner",
-  "baseUrl": "https://1.1.1.1/cdn-cgi",
-  "documentationUrl": "https://developers.cloudflare.com/fundamentals/basic-tasks/trace-request/",
+  "baseUrl": "https://one.one.one.one/cdn-cgi",
+  "documentationUrl": "https://developers.cloudflare.com/fundamentals/reference/cdn-cgi-endpoint/",
   "auth": { "required": false, "type": "none" },
   "endpoints": [
     {
@@ -15,7 +15,7 @@
     }
   ],
   "tags": ["network", "diagnostics", "ip"],
-  "cors": "no",
+  "cors": "yes",
   "https": true,
   "pricing": "free",
   "addedAt": "2023-06-01"
