@@ -1,11 +1,11 @@
 {
   "id": "makeup-api",
   "name": "Makeup API",
-  "description": "Search and retrieve makeup product data: brand, name, price, ingredients, and product images.",
-  "category": "health",
+  "description": "Search a database of makeup products by brand, type, category, tag, price and rating. Returns names, prices, descriptions and images.",
+  "category": "shopping",
   "difficulty": "beginner",
-  "baseUrl": "http://makeup-api.herokuapp.com/api/v1",
-  "documentationUrl": "http://makeup-api.herokuapp.com/",
+  "baseUrl": "https://makeup-api.herokuapp.com/api/v1",
+  "documentationUrl": "https://makeup-api.herokuapp.com/",
   "auth": { "required": false, "type": "none" },
   "endpoints": [
     {
@@ -15,8 +15,8 @@
     }
   ],
   "tags": ["beauty", "products", "shopping"],
-  "cors": "unknown",
-  "https": false,
+  "cors": "yes",
+  "https": true,
   "pricing": "free",
   "addedAt": "2023-06-01"
 }

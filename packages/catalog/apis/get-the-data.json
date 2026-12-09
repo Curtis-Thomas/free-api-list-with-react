@@ -3,7 +3,7 @@
   "name": "GetTheData (BNG to lat/long)",
   "description": "Converts British National Grid easting/northing coordinates to WGS84 latitude and longitude.",
   "category": "geocoding",
-  "difficulty": "intermediate",
+  "difficulty": "beginner",
   "baseUrl": "https://api.getthedata.com/bng2latlong",
   "documentationUrl": "https://www.getthedata.com/bng2latlong",
   "auth": { "required": false, "type": "none" },
@@ -15,7 +15,7 @@
     }
   ],
   "tags": ["geocoding", "uk", "coordinates"],
-  "cors": "unknown",
+  "cors": "yes",
   "https": true,
   "pricing": "free",
   "addedAt": "2023-06-01"
