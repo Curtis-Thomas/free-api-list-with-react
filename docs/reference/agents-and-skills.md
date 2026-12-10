@@ -52,7 +52,7 @@ All three skills set `disable-model-invocation: true`, so only a person typing t
 - **Replies:** `go`, `go 2,3`, `details 3`, free-text plan edits, `stop`/`wrap`; then `A1,A2`, `all` or `none` for outward actions.
 - **State:** `.claude/today/current-run.json`, `last-run.json` and `drafts/` (gitignored).
 - **`gather.mjs` flags:** none (no `gh api`), `--api` (adds GET-only `gh api` calls for security alerts and traffic; prompts because `gh api` is under `ask`), `--commit-snapshot` (promotes `current-run.json` to `last-run.json`), `--repo <owner/name>`.
-- **Limits:** never merges, closes, comments, reviews, labels or approves a workflow run without confirmation of that numbered action; never pushes to `main`; doesn't commit; stops if `gh` isn't authenticated.
+- **Limits:** never merges, closes, comments, reviews, labels or approves a workflow run without confirmation of that numbered action; uses `gh pr merge --admin` only on the maintainer's own PRs with all CI passing, never on a contributor's PR or to get past failing CI; never pushes to `main`; doesn't commit; stops if `gh` isn't authenticated.
 
 ### `/qa`
 
