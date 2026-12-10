@@ -154,7 +154,8 @@ Command mapping (use exactly these):
 | review-request-changes | `gh pr review <n> --request-changes --body-file <f>` |
 | label add / remove | `gh pr edit <n> --add-label "<l>"` / `--remove-label "<l>"` (`gh issue edit` for issues) |
 | approve-workflow-run | `gh api --method POST repos/Curtis-Thomas/free-api-list-with-react/actions/runs/<run-id>/approve` (get `<run-id>` from `gh pr checks <n>` or `gh run list --branch <head> --json databaseId,conclusion`) |
-| merge | `gh pr merge <n> --squash` (never `--admin`; only for `APPROVE` with `ci: passing`) |
+| merge | `gh pr merge <n> --squash` (only for `APPROVE` with `ci: passing`). If the head branch is behind `main`, run `gh pr update-branch <n>` as its own confirmed action and wait for CI to pass again. |
+| merge (maintainer's own PR) | `gh pr merge <n> --squash --admin`. The `main` ruleset requires a code-owner approval, and the maintainer is the only code owner, so their own PRs (and ones Claude opened for them) can't be approved. Only with `ci: passing` on every check. Never use `--admin` on a contributor's PR, and never to get past failing or pending CI. |
 | close | post the comment first, then `gh pr close <n>` / `gh issue close <n> --reason "not planned"` |
 
 Rules:
@@ -164,6 +165,7 @@ Rules:
 - Labels must exist in `.github/labels.yml`. Drop any that don't, and say so.
 - If a draft is edited, show the new text and get a fresh confirmation before posting.
 - After each command, report `A2 done → <url>` or `A2 failed: <first error line>`.
+- After a merge, confirm with `gh pr view <n> --json state` that the PR shows `MERGED` before reporting it done. A merge can fail without an error and leave the PR `OPEN`/`BLOCKED`.
 
 ## Step 5: wrap
 
