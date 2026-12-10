@@ -59,9 +59,11 @@ When `cors` is `"no"`, the API's page on the website turns on the CORS proxy tog
 
 | Value | Use it when |
 | --- | --- |
-| `free` | Everything listed works at no cost, without a credit card, indefinitely. Rate limits and a free key are fine. |
-| `freemium` | A permanent free tier exists next to paid plans. If the free tier is non-commercial only, say so in `auth.notes`. |
+| `free` | Everything listed works at no cost, without a credit card, indefinitely. Rate limits and a free key are fine, even if paid plans raise them. |
+| `freemium` | A permanent free tier covers only part of the API: some endpoints, features or data need a paid plan. |
 | `trial` | Free access ends after a time or after one-time credits, or the free tier needs a credit card. |
+
+`pricing` is about cost, not licence terms. A restriction on how you may use the free access, such as non-commercial use only or required attribution, doesn't change the value. Choose by the table, then say what the restriction is in `auth.notes`.
 
 ## Adding a category
 

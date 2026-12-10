@@ -6,7 +6,11 @@
   "difficulty": "beginner",
   "baseUrl": "https://air-quality-api.open-meteo.com/v1",
   "documentationUrl": "https://open-meteo.com/en/docs/air-quality-api",
-  "auth": { "required": false, "type": "none" },
+  "auth": {
+    "required": false,
+    "type": "none",
+    "notes": "The free public endpoint is for non-commercial use only (up to 10,000 calls a day) and requires attribution to Open-Meteo. Commercial use needs a paid plan with an API key on a separate endpoint."
+  },
   "endpoints": [
     {
       "path": "/air-quality?latitude=52.52&longitude=13.41&current=pm10,pm2_5",
