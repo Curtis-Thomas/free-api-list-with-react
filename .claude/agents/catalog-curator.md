@@ -74,8 +74,9 @@ Report every row, even when it passes.
 10. **auth**: matches the docs. `required: false` only if the listed endpoints work without any key or token (confirm with the CORS GET probe: a 200 with data and no key). If a key is needed, `type` is one of `api_key`, `oauth`, `bearer`, `basic`, and `notes` says where the key goes (header name or query parameter) and how to get one.
 11. **https**: `true` only if the base URL serves valid TLS.
 12. **pricing**: what "free" means here:
-    - `free`: everything listed works at no cost, with no credit card, and indefinitely. Rate limits are fine, and so is a free key.
-    - `freemium`: a **permanent** free tier exists alongside paid plans. A free tier limited to non-commercial or personal use still counts as `freemium`, but `auth.notes` must say so.
+    - `free`: everything listed works at no cost, with no credit card, and indefinitely. Rate limits are fine, even if paid plans raise them, and so is a free key.
+    - `freemium`: a **permanent** free tier covers only part of the API: some endpoints, features or data need a paid plan.
+    - Usage restrictions (non-commercial or personal use only, attribution required) don't change the value: pick by the rules above. `auth.notes` must state the restriction; flag it as `fail` if it's missing.
     - `trial`: free access that ends (after N days, or once one-time credits are used up), or a "free tier" that needs a credit card.
     - Not eligible (`fail`, recommend closing): paid-only, "contact sales", or free only for a closed beta. Check the pricing page with WebFetch and quote the line you relied on.
 13. **cors**: judge from the two probes.
