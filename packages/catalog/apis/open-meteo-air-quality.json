@@ -1,0 +1,22 @@
+{
+  "id": "open-meteo-air-quality",
+  "name": "Open-Meteo Air Quality",
+  "description": "Get air-quality forecasts and modeled current pollutant concentrations by latitude and longitude, including PM2.5 and PM10. The public endpoint is free for non-commercial use and needs no API key.",
+  "category": "environment",
+  "difficulty": "beginner",
+  "baseUrl": "https://air-quality-api.open-meteo.com/v1",
+  "documentationUrl": "https://open-meteo.com/en/docs/air-quality-api",
+  "auth": { "required": false, "type": "none" },
+  "endpoints": [
+    {
+      "path": "/air-quality?latitude=52.52&longitude=13.41&current=pm10,pm2_5",
+      "method": "GET",
+      "description": "Get current PM10 and PM2.5 concentrations for Berlin"
+    }
+  ],
+  "tags": ["air-quality", "pollution", "forecast"],
+  "cors": "yes",
+  "https": true,
+  "pricing": "free",
+  "addedAt": "2026-12-09"
+}
