@@ -82,31 +82,37 @@ const isUnavailable = (value) =>
 const ageDays = (iso) => Math.floor((Date.now() - Date.parse(iso)) / DAY_MS);
 const labelNames = (labels) => (labels ?? []).map((label) => label.name);
 
-function summarizeChecks(rollup, fallbackRun) {
+// Precedence: failing > action_required > pending > passing.
+// `runs` is every workflow run for the PR's head commit. A run held for approval
+// (fork PR from a first-time contributor) creates no check suite in the rollup,
+// so it has to come from the run list. Otherwise a PR where only the labeler ran
+// shows as "passing".
+function summarizeChecks(rollup, runs = []) {
   const items = rollup ?? [];
-  if (items.length === 0) {
-    if (fallbackRun?.conclusion === "action_required") return "action_required";
-    if (fallbackRun && fallbackRun.status !== "completed") return "pending";
-    if (fallbackRun?.conclusion === "failure") return "failing";
-    return "none";
-  }
+  let held = runs.some((run) => run.conclusion === "action_required");
   let pending = false;
   for (const item of items) {
     const conclusion = (item.conclusion ?? "").toUpperCase();
     const state = (item.state ?? "").toUpperCase();
     const status = (item.status ?? "").toUpperCase();
     if (
-      ["FAILURE", "TIMED_OUT", "CANCELLED", "STARTUP_FAILURE", "ACTION_REQUIRED"].includes(
-        conclusion,
-      ) ||
+      ["FAILURE", "TIMED_OUT", "CANCELLED", "STARTUP_FAILURE"].includes(conclusion) ||
       ["FAILURE", "ERROR"].includes(state)
     ) {
       return "failing";
     }
+    if (conclusion === "ACTION_REQUIRED") held = true;
     if ((status && status !== "COMPLETED") || ["PENDING", "EXPECTED"].includes(state)) {
       pending = true;
     }
   }
+  if (items.length === 0) {
+    if (runs.some((run) => run.conclusion === "failure")) return "failing";
+    if (held) return "action_required";
+    if (runs.some((run) => run.status !== "completed")) return "pending";
+    return "none";
+  }
+  if (held) return "action_required";
   return pending ? "pending" : "passing";
 }
 
@@ -188,7 +194,9 @@ async function gatherPrs(repo, owner) {
   const runsBySha = new Map();
   if (Array.isArray(prRuns)) {
     for (const prRun of prRuns) {
-      if (!runsBySha.has(prRun.headSha)) runsBySha.set(prRun.headSha, prRun);
+      const list = runsBySha.get(prRun.headSha);
+      if (list) list.push(prRun);
+      else runsBySha.set(prRun.headSha, [prRun]);
     }
   }
 
@@ -239,7 +247,7 @@ async function gatherPrs(repo, owner) {
       mergeable: pr.mergeable,
       mergeState: pr.mergeStateStatus,
       reviewDecision: pr.reviewDecision || "NONE",
-      ci: summarizeChecks(pr.statusCheckRollup, runsBySha.get(pr.headRefOid)),
+      ci: summarizeChecks(pr.statusCheckRollup, runsBySha.get(pr.headRefOid) ?? []),
       kind: classifyFiles(paths),
       files: paths.slice(0, 20),
       changedFiles: paths.length,
