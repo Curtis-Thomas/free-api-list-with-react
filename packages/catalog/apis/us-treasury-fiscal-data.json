@@ -1,0 +1,22 @@
+{
+  "id": "us-treasury-fiscal-data",
+  "name": "U.S. Treasury Fiscal Data",
+  "description": "Query public U.S. Treasury datasets such as federal debt, interest rates, and historical exchange rates. Filter, sort, and paginate records without an API key.",
+  "category": "finance",
+  "difficulty": "beginner",
+  "baseUrl": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service",
+  "documentationUrl": "https://fiscaldata.treasury.gov/api-documentation/",
+  "auth": { "required": false, "type": "none" },
+  "endpoints": [
+    {
+      "path": "/v2/accounting/od/debt_to_penny?page%5Bsize%5D=1&sort=-record_date",
+      "method": "GET",
+      "description": "Get the most recent available daily federal debt record"
+    }
+  ],
+  "tags": ["government", "debt", "economic-data"],
+  "cors": "yes",
+  "https": true,
+  "pricing": "free",
+  "addedAt": "2026-12-10"
+}
