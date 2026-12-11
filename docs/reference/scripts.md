@@ -44,11 +44,11 @@ Toolchain: Node `>=24.0.0` (`.nvmrc` pins `26`), pnpm `>=11.0.0` (`packageManage
 | Script | Command | Notes |
 | --- | --- | --- |
 | `dev` | `vite` | |
-| `build` | `tsc --noEmit && vite build` | Output in `dist/`. Set `VITE_BASE_PATH` for a sub-path (Pages uses `/free-api-list-with-react/`) and `VITE_CORS_PROXY_URL` for the proxy. Also writes `dist/404.html`. |
+| `build` | `tsc --noEmit && vite build` | Output in `dist/`. Set `VITE_BASE_PATH` for a sub-path (Pages uses `/free-api-list/`) and `VITE_CORS_PROXY_URL` for the proxy. Also writes `dist/404.html`. |
 | `preview` | `vite preview` | Serves `dist/` on port 4173. |
 | `typecheck` | `tsc --noEmit` | |
 | `test` | `vitest run --passWithNoTests` | jsdom; ignores `e2e/`. |
-| `test:e2e` | `playwright test` | Chromium only. Builds with base `/free-api-list-with-react/`, serves with `vite preview --port 4173 --strictPort`, and blocks external network. Retries 2 times on CI, 0 locally. First run needs `pnpm --filter @free-api-list/web exec playwright install chromium`. |
+| `test:e2e` | `playwright test` | Chromium only. Builds with base `/free-api-list/`, serves with `vite preview --port 4173 --strictPort`, and blocks external network. Retries 2 times on CI, 0 locally. First run needs `pnpm --filter @free-api-list/web exec playwright install chromium`. |
 
 ## `@free-api-list/cors-proxy` (private)
 

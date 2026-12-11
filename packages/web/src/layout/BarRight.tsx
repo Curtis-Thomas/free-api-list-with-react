@@ -45,7 +45,7 @@ export function BarRight() {
         </Typography>
         <Box sx={{ mt: 1 }}>
           <Link
-            href="https://github.com/curtis-thomas/free-api-list-with-react"
+            href="https://github.com/curtis-thomas/free-api-list"
             target="_blank"
             rel="noopener noreferrer"
             sx={{ color: theme.palette.text.secondary }}

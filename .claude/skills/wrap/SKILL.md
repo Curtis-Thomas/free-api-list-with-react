@@ -8,7 +8,7 @@ allowed-tools: Bash(node .claude/skills/today/gather.mjs --commit-snapshot) Bash
 
 # /wrap: close the session
 
-You are closing the maintainer's working session on `Curtis-Thomas/free-api-list-with-react`. This is the end of a `/today` session, plus anything that happened after the triage (fix PRs, merges, dismissed alerts). Optional note from the maintainer: `$ARGUMENTS`.
+You are closing the maintainer's working session on `Curtis-Thomas/free-api-list`. This is the end of a `/today` session, plus anything that happened after the triage (fix PRs, merges, dismissed alerts). Optional note from the maintainer: `$ARGUMENTS`.
 
 `/today`'s own Step 5 covers a triage that ended at its action list. Use `/wrap` when the session went further.
 

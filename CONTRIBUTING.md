@@ -36,8 +36,8 @@ Goal: add a feature to the web app, add an MCP tool, fix a bug, and so on.
 ### Setup
 
 ```bash
-git clone https://github.com/Curtis-Thomas/free-api-list-with-react.git
-cd free-api-list-with-react
+git clone https://github.com/Curtis-Thomas/free-api-list.git
+cd free-api-list
 pnpm install
 pnpm dev      # opens the web app at http://localhost:5173
 ```
@@ -83,7 +83,7 @@ Not sure? Leave it out, and the maintainer will add one before merging. Details 
 
 ## Issues, labels and pull requests
 
-- **Open an issue** with one of the forms: [Suggest an API](https://github.com/Curtis-Thomas/free-api-list-with-react/issues/new/choose), bug report, or feature request. Blank issues are disabled; for questions use [Discussions](https://github.com/Curtis-Thomas/free-api-list-with-react/discussions) (see [`SUPPORT.md`](./SUPPORT.md)).
+- **Open an issue** with one of the forms: [Suggest an API](https://github.com/Curtis-Thomas/free-api-list/issues/new/choose), bug report, or feature request. Blank issues are disabled; for questions use [Discussions](https://github.com/Curtis-Thomas/free-api-list/discussions) (see [`SUPPORT.md`](./SUPPORT.md)).
 - **Labels** are listed in the [labels reference](./docs/reference/labels.md). `type:*` says what a change is, `status:*` says where it is in triage, and `good first issue` / `help wanted` mark places to start. PRs get `type:catalog`, `type:docs`, `type:chore` and `dependencies` automatically from the files they change.
 - **The PR template** is a short checklist. Catalog-only PRs don't need a changeset or any release tooling.
 - Issues and PRs with no activity for 60 days are marked stale and closed 14 days later. Anything labelled `security`, `status:ready-to-merge` or `good first issue` is exempt, and you can reopen at any time.

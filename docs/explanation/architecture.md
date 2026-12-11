@@ -51,7 +51,7 @@ Changing `schema.ts` changes the contract for every entry and every consumer at 
 
 | Piece | Built by | Runs on |
 | --- | --- | --- |
-| Website | `deploy-pages.yml` on push to `main` | GitHub Pages, under `/free-api-list-with-react/` |
+| Website | `deploy-pages.yml` on push to `main` | GitHub Pages, under `/free-api-list/` |
 | MCP server | `release.yml` when a Version Packages PR is merged | The user's machine, through `npx` or a global install |
 | CORS proxy | The maintainer, with `wrangler deploy` | Cloudflare Workers |
 

@@ -78,7 +78,7 @@ The example adds `random_api`, which returns one random entry.
 6. **Try it in a client** from your clone. Run the server with `pnpm --filter @free-api-list/mcp-server start` from the repo root, or point Claude Code at it:
 
    ```bash
-   claude mcp add free-api-list-dev -- pnpm --dir /path/to/free-api-list-with-react --filter @free-api-list/mcp-server start
+   claude mcp add free-api-list-dev -- pnpm --dir /path/to/free-api-list --filter @free-api-list/mcp-server start
    ```
 
 7. **Update the docs:** add the tool to [`docs/reference/mcp-tools.md`](../reference/mcp-tools.md) and to the tools table in `packages/mcp-server/README.md`.

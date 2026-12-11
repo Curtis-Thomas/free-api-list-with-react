@@ -4,7 +4,7 @@
 
 Please report vulnerabilities privately using **GitHub private vulnerability reporting**:
 
-<https://github.com/Curtis-Thomas/free-api-list-with-react/security/advisories/new>
+<https://github.com/Curtis-Thomas/free-api-list/security/advisories/new>
 
 Do not open a public issue or pull request for a suspected vulnerability. Include what you found, the affected component, steps to reproduce (or a proof of concept), and the impact you expect.
 

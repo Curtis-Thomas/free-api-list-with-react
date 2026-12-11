@@ -3,10 +3,7 @@
   "baseBranch": "main",
   "access": "public",
   "format": false,
-  "changelog": [
-    "@changesets/changelog-github",
-    { "repo": "Curtis-Thomas/free-api-list-with-react" }
-  ],
+  "changelog": ["@changesets/changelog-github", { "repo": "Curtis-Thomas/free-api-list" }],
   "commit": false,
   "ignore": ["@free-api-list/web", "@free-api-list/cors-proxy"],
   "fixed": [],

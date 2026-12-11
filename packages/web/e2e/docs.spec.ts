@@ -1,7 +1,7 @@
 import { expect, test } from "./fixtures";
 
 const CONTRIBUTORS =
-  "https://api.github.com/repos/curtis-thomas/free-api-list-with-react/contributors?per_page=100";
+  "https://api.github.com/repos/curtis-thomas/free-api-list/contributors?per_page=100";
 
 test("docs page lists contributors from GitHub", async ({ page }) => {
   // qa 2026-12-06 #20

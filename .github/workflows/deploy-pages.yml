@@ -37,7 +37,7 @@ jobs:
       - name: Build
         run: pnpm --filter @free-api-list/web build
         env:
-          VITE_BASE_PATH: /free-api-list-with-react/
+          VITE_BASE_PATH: /free-api-list/
           VITE_CORS_PROXY_URL: ${{ vars.VITE_CORS_PROXY_URL }}
 
       - name: Upload Pages artifact

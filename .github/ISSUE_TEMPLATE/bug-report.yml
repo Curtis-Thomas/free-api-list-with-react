@@ -7,7 +7,7 @@ body:
     attributes:
       value: |
         Thanks for taking the time to report this. For a dead link or wrong catalog data, say which API entry it is.
-        Security problems do not belong here; see the [security policy](https://github.com/Curtis-Thomas/free-api-list-with-react/security/policy).
+        Security problems do not belong here; see the [security policy](https://github.com/Curtis-Thomas/free-api-list/security/policy).
   - type: dropdown
     id: area
     attributes:

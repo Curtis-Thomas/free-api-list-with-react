@@ -3,7 +3,7 @@
 import type { ApiEntry, Cors } from "../src/schema.js";
 
 export const USER_AGENT =
-  "free-api-list-health-check (+https://github.com/Curtis-Thomas/free-api-list-with-react)";
+  "free-api-list-health-check (+https://github.com/Curtis-Thomas/free-api-list)";
 export const PROBE_ORIGIN = "https://curtis-thomas.github.io";
 
 export type Outcome = "up" | "degraded" | "down";

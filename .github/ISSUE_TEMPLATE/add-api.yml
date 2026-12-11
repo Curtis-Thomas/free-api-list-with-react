@@ -6,8 +6,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for suggesting an API. The fields below mirror the catalog schema (see [AGENTS.md](https://github.com/Curtis-Thomas/free-api-list-with-react/blob/main/AGENTS.md)).
-        If you would rather add it yourself, follow Track A in [CONTRIBUTING.md](https://github.com/Curtis-Thomas/free-api-list-with-react/blob/main/CONTRIBUTING.md): one JSON file, one PR.
+        Thanks for suggesting an API. The fields below mirror the catalog schema (see [AGENTS.md](https://github.com/Curtis-Thomas/free-api-list/blob/main/AGENTS.md)).
+        If you would rather add it yourself, follow Track A in [CONTRIBUTING.md](https://github.com/Curtis-Thomas/free-api-list/blob/main/CONTRIBUTING.md): one JSON file, one PR.
   - type: input
     id: name
     attributes:
