@@ -24,7 +24,7 @@ concurrency:
 jobs:
   select-mode:
     name: Select mode
-    if: github.repository == 'Curtis-Thomas/free-api-list-with-react'
+    if: github.repository == 'Curtis-Thomas/free-api-list'
     runs-on: ubuntu-latest
     permissions:
       contents: read # actions/checkout

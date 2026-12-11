@@ -16,7 +16,7 @@ concurrency:
 jobs:
   health:
     name: probe catalog URLs and CORS
-    if: github.repository == 'Curtis-Thomas/free-api-list-with-react'
+    if: github.repository == 'Curtis-Thomas/free-api-list'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:

@@ -12,7 +12,7 @@ For the routine tasks, use the how-to guides: [Cut a release](./docs/how-to/cut-
 
 ## GitHub Pages: web app
 
-The site is served at <https://curtis-thomas.github.io/free-api-list-with-react/>.
+The site is served at <https://curtis-thomas.github.io/free-api-list/>.
 
 ### One-time setup
 
@@ -24,8 +24,8 @@ The site builds fine without `VITE_CORS_PROXY_URL`; the proxy toggle in the requ
 
 ### How it works
 
-- The workflow builds with `VITE_BASE_PATH=/free-api-list-with-react/`, uploads `packages/web/dist`, and deploys it with `actions/deploy-pages`. Only the deploy job has `pages: write` and `id-token: write`.
-- Pages has no SPA fallback, so the Vite build copies `index.html` to `404.html`. Deep links like `/free-api-list-with-react/animals/dog-api` load the app and React Router takes over (its `basename` comes from Vite's `BASE_URL`).
+- The workflow builds with `VITE_BASE_PATH=/free-api-list/`, uploads `packages/web/dist`, and deploys it with `actions/deploy-pages`. Only the deploy job has `pages: write` and `id-token: write`.
+- Pages has no SPA fallback, so the Vite build copies `index.html` to `404.html`. Deep links like `/free-api-list/animals/dog-api` load the app and React Router takes over (its `basename` comes from Vite's `BASE_URL`).
 - You can run the workflow by hand from the **Actions** tab (`workflow_dispatch`).
 - GitHub Pages has no per-PR previews. Instead CI uploads the PR build as a `web-dist` workflow artifact (kept 7 days) that you can download and serve locally with any static server.
 
@@ -116,7 +116,7 @@ npm only lets you configure a trusted publisher for a package that already exist
    | Field | Value |
    | --- | --- |
    | Organization or user | `Curtis-Thomas` |
-   | Repository | `free-api-list-with-react` |
+   | Repository | `free-api-list` |
    | Workflow filename | `release.yml` |
    | Environment name | `npm` |
    | Allowed actions | `npm publish` (tick it; newer configs only allow `npm stage publish` by default) |
@@ -124,8 +124,8 @@ npm only lets you configure a trusted publisher for a package that already exist
    Or use the CLI (npm 11.15.0 or later):
 
    ```bash
-   npm trust github @free-api-list/catalog    --repo Curtis-Thomas/free-api-list-with-react --file release.yml --env npm --allow-publish
-   npm trust github @free-api-list/mcp-server --repo Curtis-Thomas/free-api-list-with-react --file release.yml --env npm --allow-publish
+   npm trust github @free-api-list/catalog    --repo Curtis-Thomas/free-api-list --file release.yml --env npm --allow-publish
+   npm trust github @free-api-list/mcp-server --repo Curtis-Thomas/free-api-list --file release.yml --env npm --allow-publish
    ```
 
    All fields are case-sensitive and must match `repository.url` in each `package.json`. npm doesn't check the config when you save it; mistakes show up as a failed publish. A new config expires if it doesn't complete a successful publish within 2 days, so do step 5 soon after this one.

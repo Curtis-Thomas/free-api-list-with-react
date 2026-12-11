@@ -14,7 +14,7 @@ import {
 } from "@mui/material";
 import { useEffect, useState } from "react";
 
-const REPO_URL = "https://github.com/Curtis-Thomas/free-api-list-with-react";
+const REPO_URL = "https://github.com/Curtis-Thomas/free-api-list";
 const DOCS_URL = `${REPO_URL}/tree/main/docs`;
 
 const DOC_LINKS: { label: string; path: string }[] = [
@@ -44,10 +44,9 @@ export function DocsPage() {
 
   useEffect(() => {
     const controller = new AbortController();
-    fetch(
-      "https://api.github.com/repos/curtis-thomas/free-api-list-with-react/contributors?per_page=100",
-      { signal: controller.signal },
-    )
+    fetch("https://api.github.com/repos/curtis-thomas/free-api-list/contributors?per_page=100", {
+      signal: controller.signal,
+    })
       .then(async (res) => {
         if (!res.ok) throw new Error(`GitHub returned ${res.status} ${res.statusText}`);
         return (await res.json()) as Contributor[];

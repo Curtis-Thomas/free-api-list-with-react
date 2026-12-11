@@ -1,6 +1,6 @@
 ---
 name: today
-description: The maintainer's daily orchestrator for free-api-list-with-react. It gathers repo state read-only (PRs, issues, main health, security, Dependabot, catalog health, stats), shows a one-screen prioritized plan, dispatches oss-moderator / catalog-curator / docs-maintainer only after the maintainer replies "go", and runs GitHub write actions only after they confirm each one.
+description: The maintainer's daily orchestrator for free-api-list. It gathers repo state read-only (PRs, issues, main health, security, Dependabot, catalog health, stats), shows a one-screen prioritized plan, dispatches oss-moderator / catalog-curator / docs-maintainer only after the maintainer replies "go", and runs GitHub write actions only after they confirm each one.
 argument-hint: "[noapi]"
 disable-model-invocation: true
 allowed-tools: Bash(node .claude/skills/today/gather.mjs) Bash(node .claude/skills/today/gather.mjs --commit-snapshot) Bash(gh pr view *) Bash(gh pr diff *) Bash(gh pr checks *) Bash(gh issue view *) Bash(gh run view *)
@@ -8,7 +8,7 @@ allowed-tools: Bash(node .claude/skills/today/gather.mjs) Bash(node .claude/skil
 
 # /today: brief first, act only after an OK
 
-You are running the maintainer's daily triage for `Curtis-Thomas/free-api-list-with-react`. The session has five steps: **gather → prioritize → brief → dispatch on OK → wrap**. Nothing leaves this machine until the maintainer has confirmed that specific action in this session.
+You are running the maintainer's daily triage for `Curtis-Thomas/free-api-list`. The session has five steps: **gather → prioritize → brief → dispatch on OK → wrap**. Nothing leaves this machine until the maintainer has confirmed that specific action in this session.
 
 Arguments: `$ARGUMENTS` (`noapi` skips the `gh api` calls).
 
@@ -110,7 +110,7 @@ Rules: one line per item; flag first-timers; give the age when it's over 7 days;
 
 In **one message**, start one Agent call per dispatched item, so they run concurrently:
 
-- PR item → `oss-moderator`: "Review PR #<n> in Curtis-Thomas/free-api-list-with-react. Context from /today: <one line: first-timer, kind, CI state>. Delegate catalog entries to catalog-curator and docs changes to docs-maintainer (review only). Return your moderator-verdict block and drafted comment."
+- PR item → `oss-moderator`: "Review PR #<n> in Curtis-Thomas/free-api-list. Context from /today: <one line: first-timer, kind, CI state>. Delegate catalog entries to catalog-curator and docs changes to docs-maintainer (review only). Return your moderator-verdict block and drafted comment."
 - Issue item → `oss-moderator`: "Triage issue #<n> …" (same output contract).
 - Docs drift → `docs-maintainer`: "Review mode only, no edits. Check PR #<n> for docs drift …"
 - Catalog-health item → `catalog-curator`: "Verify entry <id>; the health report says <finding>."
@@ -136,7 +136,7 @@ Turn each verdict's `actions:` into concrete, numbered commands. Save every comm
 
 ```text
 Outward actions (nothing has been sent yet):
- A1  pr#160  approve workflow run 123456789      gh api --method POST repos/Curtis-Thomas/free-api-list-with-react/actions/runs/123456789/approve
+ A1  pr#160  approve workflow run 123456789      gh api --method POST repos/Curtis-Thomas/free-api-list/actions/runs/123456789/approve
  A2  pr#160  comment (draft above)               gh pr comment 160 --body-file .claude/today/drafts/pr-160.md
  A3  pr#160  label add type:catalog              gh pr edit 160 --add-label "type:catalog"
  A4  pr#159  request changes (draft above)       gh pr review 159 --request-changes --body-file .claude/today/drafts/pr-159.md
@@ -153,7 +153,7 @@ Command mapping (use exactly these):
 | review-approve | `gh pr review <n> --approve --body-file <f>` |
 | review-request-changes | `gh pr review <n> --request-changes --body-file <f>` |
 | label add / remove | `gh pr edit <n> --add-label "<l>"` / `--remove-label "<l>"` (`gh issue edit` for issues) |
-| approve-workflow-run | `gh api --method POST repos/Curtis-Thomas/free-api-list-with-react/actions/runs/<run-id>/approve` (get `<run-id>` from `gh pr checks <n>` or `gh run list --branch <head> --json databaseId,conclusion`) |
+| approve-workflow-run | `gh api --method POST repos/Curtis-Thomas/free-api-list/actions/runs/<run-id>/approve` (get `<run-id>` from `gh pr checks <n>` or `gh run list --branch <head> --json databaseId,conclusion`) |
 | merge | `gh pr merge <n> --squash` (only for `APPROVE` with `ci: passing`). If the head branch is behind `main`, run `gh pr update-branch <n>` as its own confirmed action and wait for CI to pass again. |
 | merge (maintainer's own PR) | `gh pr merge <n> --squash --admin`. The `main` ruleset requires a code-owner approval, and the maintainer is the only code owner, so their own PRs (and ones Claude opened for them) can't be approved. Only with `ci: passing` on every check. Never use `--admin` on a contributor's PR, and never to get past failing or pending CI. |
 | close | post the comment first, then `gh pr close <n>` / `gh issue close <n> --reason "not planned"` |

@@ -1,7 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
 const PORT = 4173;
-const BASE_PATH = "/free-api-list-with-react/";
+const BASE_PATH = "/free-api-list/";
 const isCI = Boolean(process.env.CI);
 
 // e2e runs against the production build served by `vite preview` under the

@@ -15,13 +15,13 @@ It takes about 20 minutes.
 
 ## 1. Fork and clone the repository
 
-Open <https://github.com/Curtis-Thomas/free-api-list-with-react> and click **Fork**, then **Create fork**. GitHub makes a copy of the repository under your account.
+Open <https://github.com/Curtis-Thomas/free-api-list> and click **Fork**, then **Create fork**. GitHub makes a copy of the repository under your account.
 
 Clone your fork and install the dependencies. Replace `<your-username>` with your GitHub username:
 
 ```bash
-git clone https://github.com/<your-username>/free-api-list-with-react.git
-cd free-api-list-with-react
+git clone https://github.com/<your-username>/free-api-list.git
+cd free-api-list
 pnpm install
 ```
 

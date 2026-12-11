@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: Question or idea (Discussions)
-    url: https://github.com/Curtis-Thomas/free-api-list-with-react/discussions
+    url: https://github.com/Curtis-Thomas/free-api-list/discussions
     about: Ask a question or float an idea before opening an issue.
   - name: Report a security vulnerability
-    url: https://github.com/Curtis-Thomas/free-api-list-with-react/security/policy
+    url: https://github.com/Curtis-Thomas/free-api-list/security/policy
     about: Please do not open a public issue for security problems. Follow the security policy.

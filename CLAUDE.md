@@ -8,7 +8,7 @@ This file is a thin pointer for Claude Code working in this repository. The cano
 - The web app, the MCP server and the CORS proxy all depend on `@free-api-list/catalog`. After editing schema/loader code, run `pnpm -r typecheck` to catch cross-package breakage.
 - Don't try to start the dev server (`pnpm dev`) inside a foreground tool call — it doesn't exit. Run it as a background process, or run `pnpm build` to check that the app compiles.
 - The MCP server loads the catalog once on startup, from the `apis/` folder next to the catalog package's loader (`packages/catalog/apis/` in the workspace). Restart it to pick up catalog edits.
-- On Windows Git Bash, set `MSYS_NO_PATHCONV=1` when passing a leading-slash value such as `VITE_BASE_PATH=/free-api-list-with-react/`, or MSYS rewrites it into a Windows path.
+- On Windows Git Bash, set `MSYS_NO_PATHCONV=1` when passing a leading-slash value such as `VITE_BASE_PATH=/free-api-list/`, or MSYS rewrites it into a Windows path.
 
 ## Maintainer workflow
 

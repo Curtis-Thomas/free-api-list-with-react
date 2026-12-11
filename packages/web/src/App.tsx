@@ -27,8 +27,8 @@ export function App() {
 
             <Route path="/Tools" element={<Navigate to="/tools" replace />} />
             <Route path="/Docs" element={<Navigate to="/docs" replace />} />
-            <Route path="/free-api-list-with-react" element={<Navigate to="/" replace />} />
-            <Route path="/free-api-list-with-react/*" element={<Navigate to="/" replace />} />
+            <Route path="/free-api-list" element={<Navigate to="/" replace />} />
+            <Route path="/free-api-list/*" element={<Navigate to="/" replace />} />
             <Route path="/:legacy" element={<LegacyRedirect />} />
             <Route path="/:legacy/:legacyChild" element={<LegacyRedirect />} />
 

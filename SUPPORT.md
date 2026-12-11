@@ -2,8 +2,8 @@
 
 ## Where to ask
 
-- **Questions and ideas:** use [GitHub Discussions](https://github.com/Curtis-Thomas/free-api-list-with-react/discussions).
-- **Bugs:** open an issue with the [bug report form](https://github.com/Curtis-Thomas/free-api-list-with-react/issues/new/choose).
+- **Questions and ideas:** use [GitHub Discussions](https://github.com/Curtis-Thomas/free-api-list/discussions).
+- **Bugs:** open an issue with the [bug report form](https://github.com/Curtis-Thomas/free-api-list/issues/new/choose).
 - **Suggest an API:** use the "Suggest an API" form, or send a PR (see Track A in [`CONTRIBUTING.md`](./CONTRIBUTING.md)).
 - **Feature requests:** use the feature request form.
 - **Security problems:** do not open a public issue. Follow [`SECURITY.md`](./SECURITY.md).

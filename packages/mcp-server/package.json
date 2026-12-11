@@ -11,13 +11,13 @@
     "public-api",
     "api-catalog"
   ],
-  "homepage": "https://github.com/Curtis-Thomas/free-api-list-with-react/tree/main/packages/mcp-server#readme",
+  "homepage": "https://github.com/Curtis-Thomas/free-api-list/tree/main/packages/mcp-server#readme",
   "bugs": {
-    "url": "https://github.com/Curtis-Thomas/free-api-list-with-react/issues"
+    "url": "https://github.com/Curtis-Thomas/free-api-list/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Curtis-Thomas/free-api-list-with-react.git",
+    "url": "git+https://github.com/Curtis-Thomas/free-api-list.git",
     "directory": "packages/mcp-server"
   },
   "license": "MIT",

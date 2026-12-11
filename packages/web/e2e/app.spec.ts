@@ -11,7 +11,7 @@ test.describe("catalog browsing", () => {
   test("category chip navigates to the category page", async ({ page }) => {
     await page.goto("./");
     await page.getByRole("link", { name: /^Books \(\d+\)$/ }).click();
-    await expect(page).toHaveURL(/\/free-api-list-with-react\/books$/);
+    await expect(page).toHaveURL(/\/free-api-list\/books$/);
     await expect(page.getByRole("heading", { level: 4, name: "Books" })).toBeVisible();
     await expect(page.getByRole("link", { name: /Gutendex/ })).toBeVisible();
     await expect(page.getByRole("link", { name: /Amiibo/ })).toHaveCount(0);
