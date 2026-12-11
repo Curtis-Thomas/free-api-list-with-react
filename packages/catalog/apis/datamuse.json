@@ -1,0 +1,41 @@
+{
+  "id": "datamuse",
+  "name": "Datamuse",
+  "description": "Word-finding API for words that share a meaning, rhyme with a word, or match a spelling pattern. Queries can combine constraints, so one call answers things like 'adjectives that often describe ocean'.",
+  "category": "dictionary",
+  "difficulty": "beginner",
+  "baseUrl": "https://api.datamuse.com",
+  "documentationUrl": "https://www.datamuse.com/api/",
+  "auth": {
+    "required": false,
+    "type": "none",
+    "notes": "No key today, up to 100,000 requests a day. Datamuse says that from 1 February 2027 a key is required on every request, limited to 100,000 requests a day per key; existing users are asked to request one through its feedback form."
+  },
+  "endpoints": [
+    {
+      "path": "/words?ml=happy&max=5",
+      "method": "GET",
+      "description": "Find words with a meaning similar to a word, here five for happy"
+    },
+    {
+      "path": "/words?rel_rhy=story&max=5",
+      "method": "GET",
+      "description": "Find words that rhyme with a word"
+    },
+    {
+      "path": "/words?sp=t??k&max=5",
+      "method": "GET",
+      "description": "Find words matching a spelling pattern"
+    },
+    {
+      "path": "/sug?s=rawand",
+      "method": "GET",
+      "description": "Autocomplete suggestions for a partial word"
+    }
+  ],
+  "tags": ["words", "thesaurus", "rhymes", "spelling", "english", "autocomplete"],
+  "cors": "yes",
+  "https": true,
+  "pricing": "free",
+  "addedAt": "2026-12-11"
+}
