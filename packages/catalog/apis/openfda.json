@@ -1,0 +1,41 @@
+{
+  "id": "openfda",
+  "name": "openFDA",
+  "description": "Search official FDA records on drug labels, adverse events, device recalls and food enforcement. One Lucene-style search syntax works across every dataset, so a query you learn on one endpoint carries over to the rest.",
+  "category": "health",
+  "difficulty": "beginner",
+  "baseUrl": "https://api.fda.gov",
+  "documentationUrl": "https://open.fda.gov/apis/",
+  "auth": {
+    "required": false,
+    "type": "none",
+    "notes": "Calls work without a key, at 240 requests a minute and 1,000 a day per IP address. The documentation says a key is required; a free one from https://open.fda.gov/apis/authentication/ goes in the api_key parameter and raises the daily limit to 120,000 per key."
+  },
+  "endpoints": [
+    {
+      "path": "/drug/label.json?search=openfda.brand_name:advil&limit=1",
+      "method": "GET",
+      "description": "Search drug label records, here for one brand name"
+    },
+    {
+      "path": "/drug/event.json?search=patient.drug.medicinalproduct:advil&limit=1",
+      "method": "GET",
+      "description": "Search reports of adverse events that name a drug"
+    },
+    {
+      "path": "/device/recall.json?limit=1",
+      "method": "GET",
+      "description": "List medical device recall records"
+    },
+    {
+      "path": "/food/enforcement.json?search=reason_for_recall:undeclared&limit=1",
+      "method": "GET",
+      "description": "Search food and drug enforcement (recall) reports by reason"
+    }
+  ],
+  "tags": ["fda", "drugs", "medical-devices", "recalls", "government", "open-data"],
+  "cors": "yes",
+  "https": true,
+  "pricing": "free",
+  "addedAt": "2026-12-11"
+}
