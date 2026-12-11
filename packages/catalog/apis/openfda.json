@@ -9,7 +9,7 @@
   "auth": {
     "required": false,
     "type": "none",
-    "notes": "Calls work without a key, at 240 requests a minute and 1,000 a day per IP address. The documentation says a key is required; a free one from https://open.fda.gov/apis/authentication/ goes in the api_key parameter and raises the daily limit to 120,000 per key."
+    "notes": "Calls work without a key, at 240 requests a minute and 1,000 a day per IP address. The documentation says a key is required; a free one from https://open.fda.gov/apis/authentication/ goes in the api_key parameter and raises the daily limit to 120,000 per key; the per-minute limit stays at 240."
   },
   "endpoints": [
     {
@@ -30,7 +30,7 @@
     {
       "path": "/food/enforcement.json?search=reason_for_recall:undeclared&limit=1",
       "method": "GET",
-      "description": "Search food and drug enforcement (recall) reports by reason"
+      "description": "Search food recall enforcement reports by reason"
     }
   ],
   "tags": ["fda", "drugs", "medical-devices", "recalls", "government", "open-data"],
