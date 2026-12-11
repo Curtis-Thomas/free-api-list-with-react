@@ -1,0 +1,32 @@
+{
+  "id": "npm-registry",
+  "name": "npm Registry",
+  "description": "Metadata for every package published to npm: versions, dependencies, dist-tags and maintainers, plus a full-text package search. The same JSON the npm CLI reads, so a package's latest manifest is one request away.",
+  "category": "development",
+  "difficulty": "beginner",
+  "baseUrl": "https://registry.npmjs.org",
+  "documentationUrl": "https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md",
+  "auth": { "required": false, "type": "none" },
+  "endpoints": [
+    {
+      "path": "/react/latest",
+      "method": "GET",
+      "description": "Get the latest published manifest of a package"
+    },
+    {
+      "path": "/react",
+      "method": "GET",
+      "description": "Get a package's full metadata, including every version and its dist-tags"
+    },
+    {
+      "path": "/-/v1/search?text=react&size=5",
+      "method": "GET",
+      "description": "Search packages by name, keywords and description"
+    }
+  ],
+  "tags": ["npm", "javascript", "packages", "package-manager", "search"],
+  "cors": "yes",
+  "https": true,
+  "pricing": "free",
+  "addedAt": "2026-12-11"
+}
