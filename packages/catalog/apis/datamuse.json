@@ -9,7 +9,7 @@
   "auth": {
     "required": false,
     "type": "none",
-    "notes": "No key today, up to 100,000 requests a day. Datamuse says that from 1 February 2027 a key is required on every request, limited to 100,000 requests a day per key; existing users are asked to request one through its feedback form."
+    "notes": "No key needed today, up to 100,000 requests a day. Datamuse says an API key will be required from 1 February 2027, still limited to 100,000 requests a day per key; request one through the feedback form linked from the docs page. Public apps are asked to credit Datamuse, and customer-facing or higher-volume use means contacting them."
   },
   "endpoints": [
     {
