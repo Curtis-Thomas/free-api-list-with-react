@@ -1,0 +1,27 @@
+{
+  "id": "random-user",
+  "name": "Random User Generator",
+  "description": "Generates fake user profiles with names, photos, emails and addresses for placeholder data and testing.",
+  "category": "test-data",
+  "difficulty": "beginner",
+  "baseUrl": "https://randomuser.me/api",
+  "documentationUrl": "https://randomuser.me/documentation",
+  "auth": { "required": false, "type": "none" },
+  "endpoints": [
+    {
+      "path": "/?results=3",
+      "method": "GET",
+      "description": "Generate three fake user profiles"
+    },
+    {
+      "path": "/?nat=fi",
+      "method": "GET",
+      "description": "Generate a fake user profile with Finnish nationality"
+    }
+  ],
+  "tags": ["fake-data", "users", "testing"],
+  "cors": "yes",
+  "https": true,
+  "pricing": "free",
+  "addedAt": "2026-12-12"
+}
