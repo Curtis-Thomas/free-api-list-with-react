@@ -1,18 +1,45 @@
 import type { Difficulty } from "@free-api-list/catalog";
 import { Box, Chip, Grid, MenuItem, Stack, TextField, Typography, useTheme } from "@mui/material";
-import { useMemo, useState } from "react";
-import { Link as RouterLink } from "react-router";
+import { useMemo } from "react";
+import { Link as RouterLink, useSearchParams } from "react-router";
 import { ApiCard } from "../components/ApiCard.js";
 import { APIS, categoriesWithApis } from "../data/catalog.js";
 import { HEADER_HEIGHT } from "../layout/Header.js";
 
 const DIFFICULTIES: Array<Difficulty | "all"> = ["all", "beginner", "intermediate", "advanced"];
 
+function parseDifficulty(value: string | null): Difficulty | "all" {
+  return DIFFICULTIES.find((d) => d === value) ?? "all";
+}
+
 export function HomePage() {
   const theme = useTheme();
-  const [search, setSearch] = useState("");
-  const [difficulty, setDifficulty] = useState<Difficulty | "all">("all");
-  const [categoryFilter, setCategoryFilter] = useState<string>("all");
+  // The search text and filters live in the URL (?q=, ?difficulty=, ?category=) so a
+  // filtered view can be shared, bookmarked, and restored by Back. Defaults stay out of the URL.
+  const [searchParams, setSearchParams] = useSearchParams();
+  const categories = categoriesWithApis();
+  const search = searchParams.get("q") ?? "";
+  const difficulty = parseDifficulty(searchParams.get("difficulty"));
+  const rawCategory = searchParams.get("category");
+  const categoryFilter =
+    rawCategory !== null && categories.some(({ category }) => category.id === rawCategory)
+      ? rawCategory
+      : "all";
+
+  function updateParams(changes: Record<"q" | "difficulty" | "category", string>) {
+    // Replace rather than push, so each keystroke doesn't add a history entry.
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        for (const [key, value] of Object.entries(changes)) {
+          if (value === "" || value === "all") next.delete(key);
+          else next.set(key, value);
+        }
+        return next;
+      },
+      { replace: true },
+    );
+  }
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -27,8 +54,6 @@ export function HomePage() {
       );
     });
   }, [search, difficulty, categoryFilter]);
-
-  const categories = categoriesWithApis();
 
   return (
     <Box>
@@ -73,7 +98,9 @@ export function HomePage() {
           label="Search APIs"
           type="search"
           value={search}
-          onChange={(e) => setSearch(e.target.value)}
+          onChange={(e) =>
+            updateParams({ q: e.target.value, difficulty, category: categoryFilter })
+          }
           size="small"
           sx={{ gridColumn: { xs: "1 / -1", sm: "auto" } }}
         />
@@ -81,7 +108,9 @@ export function HomePage() {
           label="Difficulty"
           select
           value={difficulty}
-          onChange={(e) => setDifficulty(e.target.value as Difficulty | "all")}
+          onChange={(e) =>
+            updateParams({ q: search, difficulty: e.target.value, category: categoryFilter })
+          }
           size="small"
         >
           {DIFFICULTIES.map((d) => (
@@ -94,7 +123,7 @@ export function HomePage() {
           label="Category"
           select
           value={categoryFilter}
-          onChange={(e) => setCategoryFilter(e.target.value)}
+          onChange={(e) => updateParams({ q: search, difficulty, category: e.target.value })}
           size="small"
         >
           <MenuItem value="all">all</MenuItem>
