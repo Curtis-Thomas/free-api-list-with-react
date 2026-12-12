@@ -53,7 +53,7 @@ Output: up to `limit` `ApiSummary` objects with a score above 0, highest first. 
 
 ## `random_api`
 
-Pick one API at random. Pass `{}` to sample the full catalog or a category ID to narrow the selection.
+Pick one API at random. Pass `{}` to sample the full catalog or a category ID to narrow the selection. Source: `random-api.ts`.
 
 ```json
 { "category": "animals" }
