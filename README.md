@@ -8,7 +8,7 @@
 
 **A community-maintained catalog of free public APIs: browse it, try any endpoint in your browser, or hand it to your AI coding agent.**
 
-**Live site: <https://curtis-thomas.github.io/free-api-list/>** (live once GitHub Pages is enabled for the repo)
+**Live site: <https://curtis-thomas.github.io/free-api-list/>**
 
 [![The Free API List home page: a searchable grid of API cards with category and difficulty filters](./docs/assets/screenshot-home.png)](https://curtis-thomas.github.io/free-api-list/)
 
@@ -39,8 +39,6 @@ Or add it to any MCP client's config:
 ```
 
 Then ask things like *"What free weather APIs are in the catalog?"* or *"Suggest 3 APIs I could use for a generative-art project."* The tools are `list_apis`, `search_apis`, `get_api`, `random_api` and `suggest_apis_for_task` ([reference](./docs/reference/mcp-tools.md)). Requires Node.js 24 or later.
-
-The first npm release is pending. Until it lands, run the server from a clone with `pnpm --filter @free-api-list/mcp-server start`.
 
 ## What's in the box
 
