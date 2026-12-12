@@ -7,7 +7,12 @@
     "public-api",
     "api-catalog",
     "api-list",
-    "zod"
+    "zod",
+    "free-apis",
+    "public-apis",
+    "dataset",
+    "json",
+    "api-directory"
   ],
   "homepage": "https://github.com/Curtis-Thomas/free-api-list/tree/main/packages/catalog#readme",
   "bugs": {
