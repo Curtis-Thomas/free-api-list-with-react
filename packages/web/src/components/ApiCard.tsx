@@ -31,7 +31,7 @@ export function ApiCard({ api }: { api: ApiEntry }) {
               marginBottom: 1,
             }}
           >
-            <Typography variant="h6" component="h3" sx={{ color: theme.palette.text.primary }}>
+            <Typography variant="h6" component="h2" sx={{ color: theme.palette.text.primary }}>
               {api.name}
             </Typography>
             <Chip
