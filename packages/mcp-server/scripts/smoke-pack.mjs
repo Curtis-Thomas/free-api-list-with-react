@@ -5,7 +5,7 @@
 // 2. `pnpm pack`s every publishable package it needs into a temp dir.
 // 3. Installs the tarballs with npm into a fresh temp project (outside the repo).
 // 4. Runs the installed `free-api-list-mcp` bin over stdio, sends an MCP
-//    `initialize` + `tools/list`, and asserts the four tools come back.
+//    `initialize` + `tools/list`, and asserts the expected tools come back.
 //
 // Usage: pnpm --filter @free-api-list/mcp-server smoke [--no-build] [--keep]
 
@@ -23,7 +23,13 @@ import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const EXPECTED_TOOLS = ["get_api", "list_apis", "search_apis", "suggest_apis_for_task"];
+const EXPECTED_TOOLS = [
+  "get_api",
+  "list_apis",
+  "random_api",
+  "search_apis",
+  "suggest_apis_for_task",
+];
 const PACKAGES = ["catalog", "mcp-server"];
 const TIMEOUT_MS = 30_000;
 const isWindows = process.platform === "win32";
