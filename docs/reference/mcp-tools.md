@@ -8,7 +8,7 @@ Every tool returns one MCP `text` content item containing pretty-printed JSON (`
 
 ## `ApiSummary`
 
-`list_apis`, `search_apis` and `suggest_apis_for_task` return summaries rather than full entries:
+`list_apis`, `search_apis`, `random_api` and `suggest_apis_for_task` return summaries rather than full entries:
 
 | Field | Type | From the entry |
 | --- | --- | --- |
@@ -50,6 +50,16 @@ Scoring: the query is lowercased and split on non-alphanumeric characters, and t
 - +2 more if it equals one of the tags (case-insensitive).
 
 Output: up to `limit` `ApiSummary` objects with a score above 0, highest first. No match returns `[]`.
+
+## `random_api`
+
+Pick one API at random. Pass `{}` to sample the full catalog or a category ID to narrow the selection.
+
+```json
+{ "category": "animals" }
+```
+
+Returns one [`ApiSummary`](#apisummary) or `null` if the catalog is empty or no entry matches the category.
 
 ## `get_api`
 
