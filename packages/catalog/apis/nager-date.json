@@ -1,11 +1,11 @@
 {
   "id": "nager-date",
   "name": "Nager.Date",
-  "description": "Public holidays for more than 100 countries, by year, with each holiday's local name, its English name and whether it is national or regional. Also lists the supported countries and the next holidays from today.",
+  "description": "Public holidays for more than 200 countries, by year, with each holiday's local name, its English name and whether it is national or regional. Also lists the supported countries and the next holidays from today.",
   "category": "calendar",
   "difficulty": "beginner",
   "baseUrl": "https://date.nager.at/api/v3",
-  "documentationUrl": "https://date.nager.at/Api",
+  "documentationUrl": "https://nagerholidays.com/api",
   "auth": { "required": false, "type": "none" },
   "endpoints": [
     {
