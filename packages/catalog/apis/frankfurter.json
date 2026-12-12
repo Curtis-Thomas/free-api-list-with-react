@@ -1,0 +1,32 @@
+{
+  "id": "frankfurter",
+  "name": "Frankfurter",
+  "description": "Foreign exchange reference rates published by the European Central Bank, for the latest working day or any date back to 1999, with any of its currencies as the base.",
+  "category": "currency-exchange",
+  "difficulty": "beginner",
+  "baseUrl": "https://api.frankfurter.dev/v1",
+  "documentationUrl": "https://frankfurter.dev",
+  "auth": { "required": false, "type": "none" },
+  "endpoints": [
+    {
+      "path": "/latest?base=EUR",
+      "method": "GET",
+      "description": "Get the latest rates against a base currency"
+    },
+    {
+      "path": "/2025-01-02?base=USD&symbols=EUR,GBP",
+      "method": "GET",
+      "description": "Get the rates on a past date, for chosen currencies"
+    },
+    {
+      "path": "/currencies",
+      "method": "GET",
+      "description": "List the supported currency codes and names"
+    }
+  ],
+  "tags": ["currency", "exchange-rates", "forex", "ecb", "finance"],
+  "cors": "yes",
+  "https": true,
+  "pricing": "free",
+  "addedAt": "2026-12-12"
+}
