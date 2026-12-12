@@ -58,6 +58,13 @@ Open the Claude Desktop config (Settings → Developer → Edit Config) and add 
 
 Use the same `command: "npx"`, `args: ["-y", "@free-api-list/mcp-server"]` pattern. With a global install, use `command: "free-api-list-mcp"` and no args.
 
+## Try it on Glama
+
+The server is listed on [Glama](https://glama.ai/mcp/servers/Curtis-Thomas/free-api-list). There you can:
+
+- browse its tools and see its quality score
+- try it online with the [MCP Inspector](https://glama.ai/mcp/inspector)
+
 ## Running from source
 
 ```bash
