@@ -1,0 +1,27 @@
+{
+  "id": "advice-slip",
+  "name": "Advice Slip",
+  "description": "Random pieces of advice, searchable by keyword. Every request returns a single slip of advice with an id, handy for a daily tip or a fun placeholder.",
+  "category": "personality",
+  "difficulty": "beginner",
+  "baseUrl": "https://api.adviceslip.com",
+  "documentationUrl": "https://api.adviceslip.com",
+  "auth": { "required": false, "type": "none" },
+  "endpoints": [
+    {
+      "path": "/advice",
+      "method": "GET",
+      "description": "Return one random piece of advice"
+    },
+    {
+      "path": "/advice/search/spiders",
+      "method": "GET",
+      "description": "Search advice slips by keyword"
+    }
+  ],
+  "tags": ["advice", "quotes", "random"],
+  "cors": "yes",
+  "https": true,
+  "pricing": "free",
+  "addedAt": "2026-12-12"
+}
