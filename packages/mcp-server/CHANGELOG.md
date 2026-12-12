@@ -1,5 +1,11 @@
 # @free-api-list/mcp-server
 
+## 0.2.0
+
+### Minor Changes
+
+- [#208](https://github.com/Curtis-Thomas/free-api-list/pull/208) [`a04c019`](https://github.com/Curtis-Thomas/free-api-list/commit/a04c019e845fb473af4c69714178509cf3fad53f) Thanks [@luxiaoyu070](https://github.com/luxiaoyu070)! - Add the `random_api` tool to pick one API summary from the catalog or a specific category.
+
 ## 0.1.0
 
 ### Minor Changes
