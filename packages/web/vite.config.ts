@@ -1,5 +1,6 @@
-import { copyFileSync, existsSync } from "node:fs";
+import { copyFileSync, existsSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { loadCatalog } from "@free-api-list/catalog/load";
 import react from "@vitejs/plugin-react";
 import { defineConfig, loadEnv, type Plugin } from "vite";
 
@@ -19,6 +20,7 @@ function spaFallback404(): Plugin {
 }
 
 function generateSitemapAndRobots(): Plugin {
+  let outDir = "dist";
   return {
     name: "generate-sitemap-robots",
     apply: "build",
@@ -26,79 +28,50 @@ function generateSitemapAndRobots(): Plugin {
       outDir = resolve(config.root, config.build.outDir);
     },
     closeBundle() {
-      const outDirResolve = outDir;
-
-      const catalogRoot = resolve(process.cwd(), "packages/catalog");
-      const apisDir = resolve(catalogRoot, "apis");
-
-      const apiFiles = require("node:fs")
-        .readdirSync(apisDir)
-        .filter((f) => f.endsWith(".json"));
-
-      const apiEntries: Array<{ id: string; category: string }> = [];
-      for (const file of apiFiles) {
-        const mod = require(resolve(apisDir, file));
-        apiEntries.push({ id: mod.id, category: mod.category });
-      }
-
-      const categoriesPath = resolve(catalogRoot, "categories.json");
-      const categoriesRaw = require("node:fs").readFileSync(categoriesPath, "utf-8");
-      const categories = JSON.parse(categoriesRaw);
+      const { apis, categories } = loadCatalog();
 
       function writeFile(path: string, content: string) {
-        const fullPath = resolve(outDirResolve, path);
-        require("node:fs").writeFileSync(fullPath, content, "utf-8");
+        writeFileSync(resolve(outDir, path), content, "utf-8");
       }
 
-      // Generate sitemap.xml
       const urlEntries: string[] = [
-        '  <url>',
-        '    <loc>https://curtis-thomas.github.io/free-api-list/</loc>',
+        "  <url>",
+        "    <loc>https://curtis-thomas.github.io/free-api-list/</loc>",
+        "  </url>",
+        "  <url>",
+        "    <loc>https://curtis-thomas.github.io/free-api-list/tools</loc>",
+        "  </url>",
+        "  <url>",
+        "    <loc>https://curtis-thomas.github.io/free-api-list/docs</loc>",
         "  </url>",
       ];
 
-      // Homepage
-      urlEntries.push(
-        '  <url>',
-        '    <loc>https://curtis-thomas.github.io/free-api-list/tools</loc>',
-        "  </url>"
-      );
-      // /docs
-      urlEntries.push(
-        '  <url>',
-        '    <loc>https://curtis-thomas.github.io/free-api-list/docs</loc>',
-        "  </url>"
-      );
-
-      // Category pages
       for (const category of categories) {
         urlEntries.push(
-          '  <url>',
+          "  <url>",
           `    <loc>https://curtis-thomas.github.io/free-api-list/${category.id}</loc>`,
-          "  </url>"
+          "  </url>",
         );
       }
 
-      // API detail pages
-      for (const api of apiEntries) {
+      for (const api of apis) {
         urlEntries.push(
-          '  <url>',
+          "  <url>",
           `    <loc>https://curtis-thomas.github.io/free-api-list/${api.category}/${api.id}</loc>`,
-          "  </url>"
+          "  </url>",
         );
       }
 
       writeFile(
         "sitemap.xml",
-        "<?xml version=\"1.0\" encoding=\"UTF-8`?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n" +
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
           urlEntries.join("\n") +
-          "\n</urlset>"
+          "\n</urlset>\n",
       );
 
-      // Generate robots.txt
       writeFile(
         "robots.txt",
-        "User-agent: *\nAllow: /\nSitemap: https://curtis-thomas.github.io/free-api-list/sitemap.xml\n"
+        "User-agent: *\nAllow: /\nSitemap: https://curtis-thomas.github.io/free-api-list/sitemap.xml\n",
       );
     },
   };
@@ -118,5 +91,6 @@ export default defineConfig(({ mode }) => {
       setupFiles: ["./src/test/setup.ts"],
       globals: true,
       exclude: ["**/node_modules/**", "**/dist/**", "e2e/**"],
-    };
+    },
+  };
 });
