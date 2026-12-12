@@ -1,0 +1,32 @@
+{
+  "id": "hacker-news",
+  "name": "Hacker News",
+  "description": "The official read-only Hacker News API: lists of top, new and best story ids, and each item and user as JSON. A story list is ids only, so showing stories takes a second request per item.",
+  "category": "news",
+  "difficulty": "beginner",
+  "baseUrl": "https://hacker-news.firebaseio.com/v0",
+  "documentationUrl": "https://github.com/HackerNews/API",
+  "auth": { "required": false, "type": "none" },
+  "endpoints": [
+    {
+      "path": "/topstories.json",
+      "method": "GET",
+      "description": "Get the ids of the current top stories"
+    },
+    {
+      "path": "/item/8863.json",
+      "method": "GET",
+      "description": "Get one item (story, comment or poll) by id"
+    },
+    {
+      "path": "/user/jl.json",
+      "method": "GET",
+      "description": "Get a user's profile and submissions"
+    }
+  ],
+  "tags": ["hacker-news", "news", "tech", "stories", "comments"],
+  "cors": "yes",
+  "https": true,
+  "pricing": "free",
+  "addedAt": "2026-12-12"
+}
