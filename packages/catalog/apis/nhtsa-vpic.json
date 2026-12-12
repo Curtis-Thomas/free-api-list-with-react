@@ -1,0 +1,27 @@
+{
+  "id": "nhtsa-vpic",
+  "name": "NHTSA vPIC (Vehicle API)",
+  "description": "Look up vehicle makes, models, body styles and plant details from the U.S. government's Product Information Catalog, or decode a VIN into the manufacturer, year and specifications it encodes. Add format=json to every request, since the default response is XML.",
+  "category": "vehicle",
+  "difficulty": "beginner",
+  "baseUrl": "https://vpic.nhtsa.dot.gov/api/vehicles",
+  "documentationUrl": "https://vpic.nhtsa.dot.gov/api/",
+  "auth": { "required": false, "type": "none" },
+  "endpoints": [
+    {
+      "path": "/getallmakes?format=json",
+      "method": "GET",
+      "description": "List every vehicle make with its manufacturer id and name"
+    },
+    {
+      "path": "/decodevin/1HGCM82633A004352?format=json",
+      "method": "GET",
+      "description": "Decode a VIN into its make, model, year and other attributes"
+    }
+  ],
+  "tags": ["vehicles", "vin", "cars", "government", "open-data"],
+  "cors": "yes",
+  "https": true,
+  "pricing": "free",
+  "addedAt": "2026-12-12"
+}
