@@ -1,5 +1,16 @@
 import type { Difficulty } from "@free-api-list/catalog";
-import { Box, Chip, Grid, MenuItem, Stack, TextField, Typography, useTheme } from "@mui/material";
+import {
+  Box,
+  Button,
+  Chip,
+  Grid,
+  Link,
+  MenuItem,
+  Stack,
+  TextField,
+  Typography,
+  useTheme,
+} from "@mui/material";
 import { useMemo, useState } from "react";
 import { Link as RouterLink } from "react-router";
 import { ApiCard } from "../components/ApiCard.js";
@@ -140,6 +151,34 @@ export function HomePage() {
       <Typography variant="caption" sx={{ color: theme.palette.text.secondary }}>
         Showing {filtered.length} of {APIS.length} APIs
       </Typography>
+
+      {filtered.length === 0 && (
+        <Stack spacing={1.5} sx={{ marginTop: 2 }}>
+          <Typography variant="body1" sx={{ color: theme.palette.text.secondary }}>
+            No APIs match your search.
+          </Typography>
+          <Stack direction="row" spacing={1.5} useFlexGap sx={{ alignItems: "center" }}>
+            <Button
+              size="small"
+              variant="outlined"
+              onClick={() => {
+                setSearch("");
+                setDifficulty("all");
+                setCategoryFilter("all");
+              }}
+            >
+              Clear filters
+            </Button>
+            <Link
+              href="https://github.com/Curtis-Thomas/free-api-list/issues/new?template=add-api.yml"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Suggest an API
+            </Link>
+          </Stack>
+        </Stack>
+      )}
 
       <Grid container spacing={2} sx={{ marginTop: 1 }}>
         {filtered.map((api) => (
