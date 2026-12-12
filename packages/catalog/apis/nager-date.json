@@ -1,0 +1,32 @@
+{
+  "id": "nager-date",
+  "name": "Nager.Date",
+  "description": "Public holidays for more than 100 countries, by year, with each holiday's local name, its English name and whether it is national or regional. Also lists the supported countries and the next holidays from today.",
+  "category": "calendar",
+  "difficulty": "beginner",
+  "baseUrl": "https://date.nager.at/api/v3",
+  "documentationUrl": "https://date.nager.at/Api",
+  "auth": { "required": false, "type": "none" },
+  "endpoints": [
+    {
+      "path": "/PublicHolidays/2027/FI",
+      "method": "GET",
+      "description": "Get a country's public holidays for a year"
+    },
+    {
+      "path": "/NextPublicHolidays/DE",
+      "method": "GET",
+      "description": "Get a country's public holidays in the coming 365 days"
+    },
+    {
+      "path": "/AvailableCountries",
+      "method": "GET",
+      "description": "List the supported country codes and names"
+    }
+  ],
+  "tags": ["holidays", "calendar", "countries", "dates", "public-holidays"],
+  "cors": "yes",
+  "https": true,
+  "pricing": "free",
+  "addedAt": "2026-12-12"
+}
