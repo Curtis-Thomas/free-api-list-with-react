@@ -1,10 +1,9 @@
-import { copyFileSync, existsSync } from "node:fs";
+import { copyFileSync, existsSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { loadCatalog } from "@free-api-list/catalog/load";
 import react from "@vitejs/plugin-react";
 import { defineConfig, loadEnv, type Plugin } from "vite";
 
-// GitHub Pages has no SPA fallback, but it serves 404.html for unknown paths.
-// Copying index.html there lets client-side routes (deep links) load the app.
 function spaFallback404(): Plugin {
   let outDir = "dist";
   return {
@@ -20,10 +19,68 @@ function spaFallback404(): Plugin {
   };
 }
 
+function generateSitemapAndRobots(): Plugin {
+  let outDir = "dist";
+  return {
+    name: "generate-sitemap-robots",
+    apply: "build",
+    configResolved(config) {
+      outDir = resolve(config.root, config.build.outDir);
+    },
+    closeBundle() {
+      const { apis, categories } = loadCatalog();
+
+      function writeFile(path: string, content: string) {
+        writeFileSync(resolve(outDir, path), content, "utf-8");
+      }
+
+      const urlEntries: string[] = [
+        "  <url>",
+        "    <loc>https://curtis-thomas.github.io/free-api-list/</loc>",
+        "  </url>",
+        "  <url>",
+        "    <loc>https://curtis-thomas.github.io/free-api-list/tools</loc>",
+        "  </url>",
+        "  <url>",
+        "    <loc>https://curtis-thomas.github.io/free-api-list/docs</loc>",
+        "  </url>",
+      ];
+
+      for (const category of categories) {
+        urlEntries.push(
+          "  <url>",
+          `    <loc>https://curtis-thomas.github.io/free-api-list/${category.id}</loc>`,
+          "  </url>",
+        );
+      }
+
+      for (const api of apis) {
+        urlEntries.push(
+          "  <url>",
+          `    <loc>https://curtis-thomas.github.io/free-api-list/${api.category}/${api.id}</loc>`,
+          "  </url>",
+        );
+      }
+
+      writeFile(
+        "sitemap.xml",
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+          urlEntries.join("\n") +
+          "\n</urlset>\n",
+      );
+
+      writeFile(
+        "robots.txt",
+        "User-agent: *\nAllow: /\nSitemap: https://curtis-thomas.github.io/free-api-list/sitemap.xml\n",
+      );
+    },
+  };
+}
+
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "");
   return {
-    plugins: [react(), spaFallback404()],
+    plugins: [react(), spaFallback404(), generateSitemapAndRobots()],
     base: env.VITE_BASE_PATH ?? "/",
     build: {
       target: "es2022",
