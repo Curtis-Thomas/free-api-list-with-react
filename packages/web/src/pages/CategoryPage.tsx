@@ -2,15 +2,17 @@ import { Box, Breadcrumbs, Grid, Link, Typography, useTheme } from "@mui/materia
 import { Link as RouterLink, useParams } from "react-router";
 import { ApiCard } from "../components/ApiCard.js";
 import { apisInCategory, findCategory } from "../data/catalog.js";
+import { usePageTitle } from "../lib/use-page-title.js";
 import { NotFoundPage } from "./NotFoundPage.js";
 
 export function CategoryPage() {
   const { categoryId } = useParams<{ categoryId: string }>();
   const theme = useTheme();
+  const category = categoryId ? findCategory(categoryId) : undefined;
 
-  if (!categoryId) return <NotFoundPage />;
-  const category = findCategory(categoryId);
-  if (!category) return <NotFoundPage />;
+  usePageTitle(category ? `${category.label} · Free API List` : "Not found · Free API List");
+
+  if (!category || !categoryId) return <NotFoundPage />;
 
   const apis = apisInCategory(categoryId);
 

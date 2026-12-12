@@ -19,6 +19,7 @@ import { Link as RouterLink, useParams } from "react-router";
 import { CrudTester, type TesterRequest } from "../components/CrudTester.js";
 import { ImgTester, type PreviewRequest } from "../components/ImgTester.js";
 import { findApi, findCategory } from "../data/catalog.js";
+import { usePageTitle } from "../lib/use-page-title.js";
 import { MONO_TEXT } from "../theme/themes.js";
 import { NotFoundPage } from "./NotFoundPage.js";
 
@@ -28,9 +29,12 @@ export function ApiDetailPage() {
   const [request, setRequest] = useState<TesterRequest | undefined>(undefined);
   const [preview, setPreview] = useState<PreviewRequest | undefined>(undefined);
 
-  if (!apiId || !categoryId) return <NotFoundPage />;
-  const api = findApi(apiId);
-  if (!api || api.category !== categoryId) return <NotFoundPage />;
+  const api = apiId ? findApi(apiId) : undefined;
+  const missing = !apiId || !categoryId || !api || api.category !== categoryId;
+
+  usePageTitle(missing || !api ? "Not found · Free API List" : `${api.name} · Free API List`);
+
+  if (missing) return <NotFoundPage />;
   const category = findCategory(api.category);
 
   return (
