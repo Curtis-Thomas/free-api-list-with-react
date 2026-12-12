@@ -1,0 +1,32 @@
+{
+  "id": "lorem-picsum",
+  "name": "Lorem Picsum",
+  "description": "Placeholder photos at any size, from a library of photos on Unsplash. An image URL returns a JPEG directly, and the JSON endpoints list the photos with their authors and source links.",
+  "category": "photography",
+  "difficulty": "beginner",
+  "baseUrl": "https://picsum.photos",
+  "documentationUrl": "https://picsum.photos",
+  "auth": { "required": false, "type": "none" },
+  "endpoints": [
+    {
+      "path": "/v2/list?limit=5",
+      "method": "GET",
+      "description": "List photos with their author, size and source URL"
+    },
+    {
+      "path": "/id/0/info",
+      "method": "GET",
+      "description": "Get one photo's details by id"
+    },
+    {
+      "path": "/200/300",
+      "method": "GET",
+      "description": "Get a random 200x300 image (a JPEG, not JSON)"
+    }
+  ],
+  "tags": ["images", "placeholder", "photos", "unsplash", "random"],
+  "cors": "yes",
+  "https": true,
+  "pricing": "free",
+  "addedAt": "2026-12-12"
+}
