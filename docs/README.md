@@ -34,7 +34,7 @@ Dry, complete facts, structured like the code.
 | --- | --- |
 | [Catalog schema](./reference/catalog-schema.md) | Every field of an API entry: type, constraint, default, example. |
 | [Categories](./reference/categories.md) | Every category id and label. |
-| [MCP tools](./reference/mcp-tools.md) | The four MCP tools: inputs, outputs, errors. |
+| [MCP tools](./reference/mcp-tools.md) | The five MCP tools: inputs, outputs, errors. |
 | [Scripts](./reference/scripts.md) | Every root and package `pnpm` script. |
 | [Labels](./reference/labels.md) | Every GitHub label and what applies it. |
 | [Agents and skills](./reference/agents-and-skills.md) | The three Claude Code agents and three skills: purpose, tools, model, limits. |

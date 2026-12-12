@@ -3,6 +3,7 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { jsonContent } from "./tools/common.js";
 import { ApiNotFoundError, getApi, getApiInputSchema } from "./tools/get-api.js";
 import { listApis, listApisInputSchema } from "./tools/list-apis.js";
+import { randomApi, randomApiInputSchema } from "./tools/random-api.js";
 import { searchApis, searchApisInputSchema } from "./tools/search-apis.js";
 import { suggestApis, suggestApisInputSchema } from "./tools/suggest-apis.js";
 
@@ -68,6 +69,15 @@ export function buildServer({
       inputSchema: suggestApisInputSchema,
     },
     async (input) => jsonContent(suggestApis(apis, input)),
+  );
+
+  server.registerTool(
+    "random_api",
+    {
+      description: "Pick a random API summary, optionally by category. Returns null if none match.",
+      inputSchema: randomApiInputSchema,
+    },
+    async (input) => jsonContent(randomApi(apis, input)),
   );
 
   return server;

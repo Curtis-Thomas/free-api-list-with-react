@@ -37,7 +37,7 @@ Toolchain: Node `>=24.0.0` (`.nvmrc` pins `26`), pnpm `>=11.0.0` (`packageManage
 | `build` | `tsc -p tsconfig.build.json` | Emits `dist/`. |
 | `typecheck` | `tsc --noEmit` | |
 | `test` | `vitest run --passWithNoTests` | |
-| `smoke` | `node scripts/smoke-pack.mjs` | Builds, `pnpm pack`s the server and catalog, installs the tarballs with npm in a temp folder, and checks `tools/list` over stdio returns the four tools. Flags: `--no-build` (skip the build), `--keep` (keep the temp folder). |
+| `smoke` | `node scripts/smoke-pack.mjs` | Builds, `pnpm pack`s the server and catalog, installs the tarballs with npm in a temp folder, and checks `tools/list` over stdio returns the expected tools. Flags: `--no-build` (skip the build), `--keep` (keep the temp folder). |
 
 ## `@free-api-list/web` (private)
 
