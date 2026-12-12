@@ -9,7 +9,13 @@
     "claude",
     "free-api",
     "public-api",
-    "api-catalog"
+    "api-catalog",
+    "cursor",
+    "claude-code",
+    "ai-agents",
+    "free-apis",
+    "public-apis",
+    "api-directory"
   ],
   "homepage": "https://github.com/Curtis-Thomas/free-api-list/tree/main/packages/mcp-server#readme",
   "bugs": {
