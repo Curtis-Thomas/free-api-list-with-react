@@ -137,7 +137,11 @@ export function HomePage() {
         ))}
       </Stack>
 
-      <Typography variant="caption" sx={{ color: theme.palette.text.secondary }}>
+      <Typography
+        variant="caption"
+        role="status"
+        sx={{ color: theme.palette.text.secondary }}
+      >
         Showing {filtered.length} of {APIS.length} APIs
       </Typography>
 
