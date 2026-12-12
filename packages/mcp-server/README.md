@@ -2,7 +2,7 @@
 
 [![npm](https://img.shields.io/npm/v/@free-api-list/mcp-server)](https://www.npmjs.com/package/@free-api-list/mcp-server)
 
-An MCP server that exposes the [free-api-list](https://github.com/Curtis-Thomas/free-api-list) catalog as four tools any MCP client (Claude Desktop, Claude Code, Cursor, etc.) can call.
+An MCP server that exposes the [free-api-list](https://github.com/Curtis-Thomas/free-api-list) catalog as five tools any MCP client (Claude Desktop, Claude Code, Cursor, etc.) can call.
 
 ## Tools
 
@@ -10,6 +10,7 @@ An MCP server that exposes the [free-api-list](https://github.com/Curtis-Thomas/
 | --- | --- | --- |
 | `list_apis` | `category?`, `difficulty?`, `auth_required?`, `tags?` | Array of API summaries |
 | `search_apis` | `query`, `limit?` | Top matches scored by name/description/tag overlap |
+| `random_api` | `category?` | One random API summary, or `null` if none match |
 | `get_api` | `id` | The full validated `ApiEntry` |
 | `suggest_apis_for_task` | `task_description` | Up to 5 APIs with a one-line rationale each |
 

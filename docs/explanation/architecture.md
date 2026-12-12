@@ -25,7 +25,7 @@ Free API List is a pnpm workspace with four packages. One of them holds the data
 
 - **`catalog`** is the data and its contract: one JSON file per API, the category list, a Zod schema, and a Node loader that validates everything. It is published to npm as `@free-api-list/catalog`.
 - **`web`** is the website. It imports the JSON at build time with Vite's `import.meta.glob` and validates it with the same schema, so the published site is a static bundle with no backend. Each API page has a request tester that calls the API from the browser.
-- **`mcp-server`** exposes the catalog to AI agents as four MCP tools. It calls `loadCatalog()` once at startup and answers from memory. It is published to npm as `@free-api-list/mcp-server`, and depends on the exact catalog version.
+- **`mcp-server`** exposes the catalog to AI agents as five MCP tools. It calls `loadCatalog()` once at startup and answers from memory. It is published to npm as `@free-api-list/mcp-server`, and depends on the exact catalog version.
 - **`cors-proxy`** is a small Cloudflare Worker for APIs that don't send CORS headers. At deploy time it reads the catalog to build its list of allowed hosts.
 
 The web app and the proxy are private packages; only the catalog and the server are published.

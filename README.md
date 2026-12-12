@@ -14,7 +14,7 @@
 
 - **Browse** APIs by category and difficulty, or search by name, description and tags.
 - **Try** any endpoint from its page with the built-in request tester, through a CORS proxy when the API needs one.
-- **Ask your agent.** The MCP server gives Claude Code, Claude Desktop, Cursor and other MCP clients four tools to search the catalog and suggest APIs for a task.
+- **Ask your agent.** The MCP server gives Claude Code, Claude Desktop, Cursor and other MCP clients five tools to search the catalog, pick a random API and suggest APIs for a task.
 - **Trust the data.** Every entry is a JSON file validated by a Zod schema in CI, and a weekly health check flags dead links and CORS drift.
 
 ## MCP quickstart
@@ -38,7 +38,7 @@ Or add it to any MCP client's config:
 }
 ```
 
-Then ask things like *"What free weather APIs are in the catalog?"* or *"Suggest 3 APIs I could use for a generative-art project."* The tools are `list_apis`, `search_apis`, `get_api` and `suggest_apis_for_task` ([reference](./docs/reference/mcp-tools.md)). Requires Node.js 24 or later.
+Then ask things like *"What free weather APIs are in the catalog?"* or *"Suggest 3 APIs I could use for a generative-art project."* The tools are `list_apis`, `search_apis`, `get_api`, `random_api` and `suggest_apis_for_task` ([reference](./docs/reference/mcp-tools.md)). Requires Node.js 24 or later.
 
 The first npm release is pending. Until it lands, run the server from a clone with `pnpm --filter @free-api-list/mcp-server start`.
 
