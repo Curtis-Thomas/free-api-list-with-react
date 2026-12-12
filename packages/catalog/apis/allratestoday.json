@@ -20,7 +20,7 @@
     {
       "path": "/central-bank/ecb/latest",
       "method": "GET",
-      "description": "Get the latest official table a central bank or tax authority published"
+      "description": "Get the latest official rate table of a central bank or tax authority"
     },
     {
       "path": "/central-banks",
