@@ -42,6 +42,8 @@ Then ask things like *"What free weather APIs are in the catalog?"* or *"Suggest
 
 The first npm release is pending. Until it lands, run the server from a clone with `pnpm --filter @free-api-list/mcp-server start`.
 
+The server is also listed on [Glama](https://glama.ai/mcp/servers/Curtis-Thomas/free-api-list).
+
 ## What's in the box
 
 | Package | What it is |
